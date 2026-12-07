@@ -1,0 +1,1648 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <!-- Viewport & typography setup for Da Fratelli landing and menu page -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Da Fratelli — Меню, История и Традиции | Козлодуй</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-obsidian: #090807;
+      --bg-charcoal: #12100d;
+      --gold-light: #f5df9e;
+      --gold-mid: #e8c470;
+      --gold-deep: #966818;
+      --cream: #fcf6ea;
+      --muted-cream: #cbbd9f;
+      --green-it: #167c3b;
+      --red-it: #c8232c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--bg-obsidian);
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(232, 196, 112, 0.12), transparent 36%),
+        radial-gradient(circle at 82% 18%, rgba(200, 35, 44, 0.1), transparent 34%),
+        linear-gradient(180deg, #090807 0%, #12100d 50%, #090807 100%);
+      color: var(--cream);
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    .font-script {
+      font-family: 'Caveat', cursive;
+    }
+
+    .gold-gradient-text {
+      background: linear-gradient(180deg, #fff1c4 0%, #e8c470 52%, #b57e22 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .gold-pill-btn {
+      background: linear-gradient(180deg, #f3d586 0%, #d4a64a 60%, #a5721a 100%);
+      color: #160f06;
+      border: 1px solid #f5df9e;
+    }
+
+    .gold-frame-card {
+      position: relative;
+      background: linear-gradient(180deg, rgba(22, 18, 13, 0.96) 0%, rgba(11, 9, 7, 0.98) 100%);
+      border: 1.5px solid rgba(232, 196, 112, 0.48);
+    }
+
+    .nav-active-tab {
+      background: rgba(232, 196, 112, 0.18);
+      border-bottom: 2px solid #e8c470;
+      color: #f5df9e !important;
+    }
+
+    .filter-chip {
+      border: 1px solid rgba(232, 196, 112, 0.35);
+      background: rgba(18, 16, 13, 0.95);
+      color: var(--muted-cream);
+    }
+
+    .filter-chip.active {
+      background: linear-gradient(180deg, #f3d586 0%, #d4a64a 100%);
+      color: #160f06;
+      border-color: #f5df9e;
+      font-weight: 800;
+    }
+
+    .price-tag {
+      background: rgba(232, 196, 112, 0.14);
+      border: 1px solid rgba(232, 196, 112, 0.42);
+      color: #f5df9e;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .gold-hairline {
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, rgba(232, 196, 112, 0.48) 50%, transparent 100%);
+    }
+
+    .menu-item-row {
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .menu-item-row:hover {
+      background-color: rgba(232, 196, 112, 0.08);
+      border-color: rgba(232, 196, 112, 0.35);
+    }
+
+    .menu-item-row.selected-estimate {
+      background-color: rgba(232, 196, 112, 0.15);
+      border-color: rgba(245, 223, 158, 0.65);
+    }
+
+    .tricolor-bar {
+      height: 3px;
+      background: linear-gradient(90deg, var(--green-it) 0% 33.3%, #ffffff 33.3% 66.6%, var(--red-it) 66.6% 100%);
+      border-radius: 999px;
+    }
+
+    /* Static culinary photography and static banner surfaces */
+    .culinary-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: brightness(0.74) contrast(1.08) saturate(1.1);
+    }
+
+    .hero-photo-backdrop {
+      filter: brightness(0.5) contrast(1.12) saturate(1.12);
+    }
+
+    .category-photo-banner {
+      position: relative;
+      height: 138px;
+      border-radius: 1.1rem;
+      overflow: hidden;
+      border: 1px solid rgba(232, 196, 112, 0.35);
+      margin-bottom: 1rem;
+      background: #0d0a08;
+    }
+
+    .category-photo-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(9, 8, 7, 0.9) 0%, rgba(9, 8, 7, 0.54) 58%, rgba(9, 8, 7, 0.28) 100%);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 0.75rem 0.95rem;
+    }
+
+    .static-scene-pizza {
+      background:
+        radial-gradient(circle at 72% 52%, rgba(232, 196, 112, 0.18), transparent 54%),
+        linear-gradient(135deg, #1a130c 0%, #0e0b08 60%, #080706 100%);
+    }
+
+    .static-scene-mekitsi {
+      background:
+        radial-gradient(circle at 72% 52%, rgba(232, 196, 112, 0.2), transparent 54%),
+        linear-gradient(135deg, #1d140c 0%, #100c08 60%, #080706 100%);
+    }
+
+    .static-scene-hotdog {
+      background:
+        radial-gradient(circle at 72% 52%, rgba(232, 196, 112, 0.18), transparent 54%),
+        linear-gradient(135deg, #1a130c 0%, #0e0b08 60%, #080706 100%);
+    }
+
+    .static-scene-pocket {
+      background:
+        radial-gradient(circle at 72% 52%, rgba(232, 196, 112, 0.18), transparent 54%),
+        linear-gradient(135deg, #1a130c 0%, #0e0b08 60%, #080706 100%);
+    }
+
+    /* Smooth animations restricted exclusively to Pizza, Hotdog, and Meat Pocket */
+    @keyframes dfGentleLift {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-4px);
+      }
+    }
+
+    @keyframes dfSlicePull {
+      0%, 100% {
+        transform: translate(0px, 0px) rotate(0deg);
+      }
+      50% {
+        transform: translate(4px, -3px) rotate(1.4deg);
+      }
+    }
+
+    @keyframes dfSteamRise {
+      0% {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      35% {
+        opacity: 0.62;
+      }
+      80% {
+        opacity: 0.25;
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-15px);
+      }
+    }
+
+    @keyframes dfSauceWave {
+      0%, 100% {
+        transform: translateX(0px);
+      }
+      50% {
+        transform: translateX(3px);
+      }
+    }
+
+    @keyframes dfEmberPulse {
+      0%, 100% {
+        opacity: 0.36;
+      }
+      50% {
+        opacity: 0.62;
+      }
+    }
+
+    .anim-pizza-food {
+      animation: dfGentleLift 4.2s ease-in-out infinite;
+      transform-origin: center;
+      will-change: transform;
+    }
+
+    .anim-pizza-slice {
+      animation: dfSlicePull 4.2s ease-in-out infinite;
+      transform-origin: 425px 176px;
+      will-change: transform;
+    }
+
+    .anim-hotdog-food {
+      animation: dfGentleLift 3.8s ease-in-out infinite;
+      transform-origin: center;
+      will-change: transform;
+    }
+
+    .anim-hotdog-drizzle {
+      animation: dfSauceWave 3.2s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    .anim-pocket-food {
+      animation: dfGentleLift 4.5s ease-in-out infinite;
+      transform-origin: center;
+      will-change: transform;
+    }
+
+    .anim-food-steam {
+      animation: dfSteamRise 3.6s ease-in-out infinite;
+      will-change: transform, opacity;
+    }
+
+    .anim-food-steam-delay {
+      animation: dfSteamRise 3.6s ease-in-out 1.4s infinite;
+      will-change: transform, opacity;
+    }
+
+    .anim-ember-glow {
+      animation: dfEmberPulse 3.8s ease-in-out infinite;
+      will-change: opacity;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .anim-pizza-food,
+      .anim-pizza-slice,
+      .anim-hotdog-food,
+      .anim-hotdog-drizzle,
+      .anim-pocket-food,
+      .anim-food-steam,
+      .anim-food-steam-delay,
+      .anim-ember-glow {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="top" class="w-full max-w-[1380px] mx-auto px-2 sm:px-4 md:px-6 pt-2 pb-6">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-40 rounded-2xl bg-[#0c0a08]/95 border border-[#e8c470]/35 px-3 sm:px-5 py-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Brand Emblem -->
+        <a href="#top" class="flex items-center gap-2.5 shrink-0">
+          <span class="w-10 h-10 rounded-xl bg-[#18130e] border border-[#e8c470]/55 flex items-center justify-center" aria-hidden="true">
+            <svg viewBox="0 0 40 40" class="w-7 h-7">
+              <path d="M10 21 C7 21, 5 18, 6 15 C7 12, 10 11, 13 12 C14 8, 26 8, 27 12 C30 11, 33 12, 34 15 C35 18, 33 21, 30 21 Z" fill="#e8c470" />
+              <rect x="12" y="22" width="16" height="4" rx="1.5" fill="#f5df9e" />
+              <path d="M13 26 L27 26 L26 30 L14 30 Z" fill="#b57e22" />
+            </svg>
+          </span>
+          <div>
+            <span class="font-script text-2xl sm:text-3xl font-bold gold-gradient-text leading-none block">DA FRATELLI</span>
+            <span class="text-[10px] uppercase tracking-[0.22em] text-[#cbbd9f] block">Козлодуй</span>
+          </div>
+        </a>
+
+        <!-- Navigation Links -->
+        <nav aria-label="Основна навигация" class="flex items-center gap-1 sm:gap-2 overflow-x-auto max-w-full py-1 text-xs sm:text-[13px] font-semibold text-[#efe4cf]">
+          <a href="#top" class="nav-link nav-active-tab px-2.5 py-1.5 rounded-lg whitespace-nowrap inline-flex items-center gap-1.5">
+            <span>🏠</span><span>Начало</span>
+          </a>
+          <a href="#menu-section" class="nav-link px-2.5 py-1.5 rounded-lg whitespace-nowrap inline-flex items-center gap-1.5">
+            <span>📜</span><span>Меню</span>
+          </a>
+          <a href="#history-traditions" class="nav-link px-2.5 py-1.5 rounded-lg whitespace-nowrap inline-flex items-center gap-1.5">
+            <span>🏛️</span><span>История и традиции</span>
+          </a>
+          <a href="#cat-pizzi" class="nav-link px-2.5 py-1.5 rounded-lg whitespace-nowrap inline-flex items-center gap-1.5">
+            <span>🍕</span><span>Пици</span>
+          </a>
+          <a href="#cat-zakuski" class="nav-link px-2.5 py-1.5 rounded-lg whitespace-nowrap inline-flex items-center gap-1.5">
+            <span>🥐</span><span>Закуски</span>
+          </a>
+          <a href="#cat-mekitsi" class="nav-link px-2.5 py-1.5 rounded-lg whitespace-nowrap inline-flex items-center gap-1.5">
+            <span>🥯</span><span>Мекици</span>
+          </a>
+          <a href="#cat-kozunatsi" class="nav-link px-2.5 py-1.5 rounded-lg whitespace-nowrap inline-flex items-center gap-1.5">
+            <span>🍞</span><span>Козунаци</span>
+          </a>
+          <a href="#cat-sandvichi" class="nav-link px-2.5 py-1.5 rounded-lg whitespace-nowrap inline-flex items-center gap-1.5">
+            <span>🥪</span><span>Джобове</span>
+          </a>
+          <a href="#cat-hotdog" class="nav-link px-2.5 py-1.5 rounded-lg whitespace-nowrap inline-flex items-center gap-1.5">
+            <span>🌭</span><span>Хотдог</span>
+          </a>
+        </nav>
+
+        <!-- Phone CTA & Socials -->
+        <div class="flex items-center gap-2 shrink-0">
+          <a href="tel:0892961335" class="gold-pill-btn rounded-full px-3.5 py-1.5 inline-flex items-center gap-2 text-left">
+            <span class="text-sm sm:text-base" aria-hidden="true">📞</span>
+            <span class="leading-tight">
+              <span class="block text-xs sm:text-sm font-extrabold">0892961335</span>
+              <span class="block text-[10px] font-bold">Обади се сега!</span>
+            </span>
+          </a>
+          <a href="https://www.facebook.com/share/1iezvn3ruM/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Facebook на Da Fratelli" title="Facebook страница" class="w-8 h-8 rounded-full bg-[#1877F2] text-white font-extrabold text-sm flex items-center justify-center">
+            f
+          </a>
+          <a href="https://www.instagram.com/da_fratelli?bqrl=cWx1eTZjc3pmaTR4" target="_blank" rel="noopener noreferrer" aria-label="Instagram на Da Fratelli" title="Instagram профил" class="w-8 h-8 rounded-full bg-gradient-to-tr from-[#f9ce34] via-[#ee2a7b] to-[#6228d7] text-white font-bold text-xs flex items-center justify-center">
+            IG
+          </a>
+          <a href="https://www.google.com/maps/search/?api=1&query=%D1%83%D0%BB.+%D0%9E%D1%81%D0%B2%D0%BE%D0%B1%D0%BE%D0%B4%D0%B8%D1%82%D0%B5%D0%BB+71%2C+%D0%9A%D0%BE%D0%B7%D0%BB%D0%BE%D0%B4%D1%83%D0%B9" target="_blank" rel="noopener noreferrer" aria-label="Местоположение на Da Fratelli — ул. Освободител 71, Козлодуй" title="Местоположение: ул. Освободител 71, Козлодуй" class="w-8 h-8 rounded-full bg-[#18130e] border border-[#e8c470]/60 text-[#f5df9e] text-sm flex items-center justify-center">
+            📍
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <section aria-label="Начало Да Фратели" class="mt-3 relative rounded-3xl overflow-hidden border border-[#e8c470]/45 bg-[#0a0806] h-[420px] sm:h-[470px] md:h-[500px]">
+      <img
+        src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=1600&q=85"
+        data-fallback="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=1600&q=85"
+        alt="Прясно изпечена пица на тъмен фон в Da Fratelli"
+        class="culinary-photo hero-photo-backdrop absolute inset-0 w-full h-full object-cover"
+      />
+      <div
+        class="absolute inset-0 pointer-events-none"
+        style="background: radial-gradient(circle at 50% 48%, rgba(9, 8, 7, 0.38) 0%, rgba(9, 8, 7, 0.74) 64%, rgba(7, 6, 5, 0.92) 100%);"
+        aria-hidden="true"
+      ></div>
+
+      <div class="relative z-10 h-full flex flex-col items-center justify-center px-4 text-center">
+        <div class="flex flex-col items-center mb-1">
+          <svg viewBox="0 0 80 46" class="w-16 h-10" aria-hidden="true">
+            <path d="M20 27 C14 27, 10 22, 12 17 C14 12, 20 11, 25 13 C28 6, 52 6, 55 13 C60 11, 66 12, 68 17 C70 22, 66 27, 60 27 Z" fill="#f5df9e" stroke="#966818" stroke-width="2" />
+            <rect x="24" y="29" width="32" height="6" rx="2" fill="#e8c470" />
+            <path d="M26 35 L54 35 L52 41 L28 41 Z" fill="#b57e22" />
+          </svg>
+          <div class="tricolor-bar w-28 -mt-1" aria-hidden="true"></div>
+        </div>
+
+        <h1 class="font-script text-6xl sm:text-7xl md:text-8xl font-bold gold-gradient-text leading-none tracking-wide">
+          DA FRATELLI
+        </h1>
+        <p class="font-script text-3xl sm:text-4xl md:text-[42px] text-[#fcf6ea] mt-1 leading-tight">
+          Вкус, който обединява!
+        </p>
+
+        <a href="tel:0892961335" class="gold-pill-btn mt-4 rounded-full px-6 py-2.5 inline-flex items-center gap-3 text-left">
+          <span class="w-9 h-9 rounded-full bg-[#160f06] text-[#f5df9e] flex items-center justify-center text-base shrink-0" aria-hidden="true">📞</span>
+          <span class="leading-tight">
+            <span class="block text-base sm:text-lg font-black">0892961335</span>
+            <span class="block text-[11px] font-bold">За поръчки и информация — Козлодуй</span>
+          </span>
+          <span class="w-7 h-7 rounded-full border border-[#160f06]/50 flex items-center justify-center text-sm font-bold" aria-hidden="true">→</span>
+        </a>
+
+        <p class="font-script text-2xl sm:text-3xl text-[#f5df9e] mt-3">
+          Истински вкус! С истинско удоволствие!
+        </p>
+      </div>
+    </section>
+
+    <!-- Quick House Craft Strip ("Защо Da Fratelli") -->
+    <section aria-label="Защо Da Fratelli" class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-3">
+      <div class="rounded-2xl border border-[#e8c470]/30 bg-[#100d0a] px-4 py-3 flex items-center gap-3">
+        <span class="w-9 h-9 rounded-xl bg-[#1c1610] border border-[#e8c470]/45 text-[#f5df9e] flex items-center justify-center text-base shrink-0" aria-hidden="true">🥖</span>
+        <div>
+          <span class="block text-xs sm:text-sm font-bold text-[#f5df9e]">Прясно замесено тесто</span>
+          <span class="block text-[11px] text-[#cbbd9f]">Ежедневно приготвени пици, закуски, мекици и козунаци</span>
+        </div>
+      </div>
+
+      <div class="rounded-2xl border border-[#e8c470]/30 bg-[#100d0a] px-4 py-3 flex items-center gap-3">
+        <span class="w-9 h-9 rounded-xl bg-[#1c1610] border border-[#e8c470]/45 text-[#f5df9e] flex items-center justify-center text-base shrink-0" aria-hidden="true">💶</span>
+        <div>
+          <span class="block text-xs sm:text-sm font-bold text-[#f5df9e]">Точни цени в евро</span>
+          <span class="block text-[11px] text-[#cbbd9f]">Ясни цени и добавки в евро (€) без изненади</span>
+        </div>
+      </div>
+
+      <div class="rounded-2xl border border-[#e8c470]/30 bg-[#100d0a] px-4 py-3 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span class="w-9 h-9 rounded-xl bg-[#1c1610] border border-[#e8c470]/45 text-[#f5df9e] flex items-center justify-center text-base shrink-0" aria-hidden="true">📲</span>
+          <div>
+            <span class="block text-xs sm:text-sm font-bold text-[#f5df9e]">Бърза поръчка по телефон</span>
+            <span class="block text-[11px] text-[#cbbd9f]">0892961335 • ул. Освободител 71</span>
+          </div>
+        </div>
+        <button type="button" id="copyPhoneQuickBtn" class="rounded-full border border-[#e8c470]/45 px-2.5 py-1 text-[11px] font-bold text-[#f5df9e] hover:bg-[#e8c470]/15 cursor-pointer shrink-0">
+          Копирай
+        </button>
+      </div>
+    </section>
+
+    <!-- 4 Featured Static Showcase Cards -->
+    <section aria-label="Основни акценти в менюто" class="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <!-- Card 1: Пици -->
+      <a href="#cat-pizzi" class="gold-frame-card rounded-2xl overflow-hidden flex flex-col justify-between h-52">
+        <div class="static-scene-pizza absolute inset-0 w-full h-full" aria-hidden="true">
+          <svg viewBox="0 0 600 320" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
+            <defs>
+              <linearGradient id="staticPizzaCrust" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f7cf79" />
+                <stop offset="52%" stop-color="#c97e22" />
+                <stop offset="88%" stop-color="#7c3d0a" />
+                <stop offset="100%" stop-color="#3c1b05" />
+              </linearGradient>
+              <radialGradient id="staticPizzaCheese" cx="48%" cy="46%" r="58%">
+                <stop offset="0%" stop-color="#fff4c9" />
+                <stop offset="48%" stop-color="#f6c74b" />
+                <stop offset="84%" stop-color="#e37f24" />
+                <stop offset="100%" stop-color="#b8341c" />
+              </radialGradient>
+              <radialGradient id="staticPizzaPepperoni" cx="35%" cy="32%" r="65%">
+                <stop offset="0%" stop-color="#f25749" />
+                <stop offset="65%" stop-color="#c4221d" />
+                <stop offset="100%" stop-color="#75100e" />
+              </radialGradient>
+              <radialGradient id="pizzaEmberAura" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#ff9d2e" stop-opacity="0.45" />
+                <stop offset="100%" stop-color="#ff5500" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <ellipse cx="428" cy="252" rx="158" ry="28" fill="url(#pizzaEmberAura)" class="anim-ember-glow" />
+            <ellipse cx="425" cy="252" rx="146" ry="24" fill="#050403" opacity="0.76" />
+            <g class="anim-pizza-food">
+              <!-- Outer wood-fired crust with charred blisters -->
+              <ellipse cx="425" cy="178" rx="138" ry="88" fill="url(#staticPizzaCrust)" stroke="#472104" stroke-width="2.5" />
+              <ellipse cx="348" cy="126" rx="11" ry="5" transform="rotate(-18 348 126)" fill="#361804" opacity="0.72" />
+              <ellipse cx="406" cy="99" rx="13" ry="4.5" transform="rotate(-4 406 99)" fill="#361804" opacity="0.75" />
+              <ellipse cx="478" cy="105" rx="12" ry="5" transform="rotate(14 478 105)" fill="#361804" opacity="0.7" />
+              <ellipse cx="332" cy="196" rx="10" ry="4.5" transform="rotate(22 332 196)" fill="#361804" opacity="0.65" />
+              <ellipse cx="436" cy="258" rx="14" ry="5" transform="rotate(-5 436 258)" fill="#361804" opacity="0.72" />
+              <!-- Rich melted cheese & tomato sauce base -->
+              <ellipse cx="425" cy="178" rx="116" ry="71" fill="url(#staticPizzaCheese)" />
+              <path d="M352 146 Q395 122 454 134 Q495 144 508 176 Q472 158 416 158 Q372 158 352 146 Z" fill="#fff8dc" opacity="0.52" />
+              <!-- Slice cut lines -->
+              <line x1="425" y1="178" x2="334" y2="132" stroke="#b85b18" stroke-width="1.6" opacity="0.65" />
+              <line x1="425" y1="178" x2="334" y2="224" stroke="#b85b18" stroke-width="1.6" opacity="0.65" />
+              <line x1="425" y1="178" x2="425" y2="249" stroke="#b85b18" stroke-width="1.6" opacity="0.65" />
+              <!-- Pepperoni & toppings -->
+              <ellipse cx="382" cy="154" rx="13" ry="9.5" transform="rotate(-10 382 154)" fill="url(#staticPizzaPepperoni)" stroke="#5c0d0b" stroke-width="1.4" />
+              <circle cx="379" cy="151" r="2" fill="#ff9e94" opacity="0.65" />
+              <ellipse cx="448" cy="144" rx="12.5" ry="9" transform="rotate(8 448 144)" fill="url(#staticPizzaPepperoni)" stroke="#5c0d0b" stroke-width="1.4" />
+              <circle cx="445" cy="141" r="1.8" fill="#ff9e94" opacity="0.65" />
+              <ellipse cx="366" cy="188" rx="12.5" ry="9" transform="rotate(14 366 188)" fill="url(#staticPizzaPepperoni)" stroke="#5c0d0b" stroke-width="1.4" />
+              <ellipse cx="404" cy="212" rx="12" ry="8.5" transform="rotate(-8 404 212)" fill="url(#staticPizzaPepperoni)" stroke="#5c0d0b" stroke-width="1.4" />
+              <!-- Mushroom slices, olives & fresh basil -->
+              <path d="M412 134 C412 126, 428 126, 428 134 L425 141 L415 141 Z" fill="#e6d3b5" stroke="#8a6c48" stroke-width="1.1" />
+              <circle cx="422" cy="166" r="6" fill="#231c18" stroke="#4a3f38" stroke-width="1.5" />
+              <circle cx="422" cy="166" r="2.2" fill="#9c2424" />
+              <path d="M398 178 Q410 163 423 176 Q411 188 398 178 Z" fill="#1e9649" stroke="#115c2b" stroke-width="1" />
+              <path d="M442 184 Q455 170 468 183 Q455 195 442 184 Z" fill="#1e9649" stroke="#115c2b" stroke-width="1" />
+              <!-- Slightly pulled cheesy slice -->
+              <g class="anim-pizza-slice">
+                <path d="M425 178 L524 126 C546 150, 552 182, 540 212 Z" fill="url(#staticPizzaCrust)" stroke="#472104" stroke-width="2.2" />
+                <path d="M431 178 L516 134 C534 154, 538 180, 528 204 Z" fill="#ffe17d" stroke="#e39a24" stroke-width="1.2" />
+                <path d="M498 164 L503 179 M514 158 L518 175" stroke="#fff3b8" stroke-width="2.2" stroke-linecap="round" opacity="0.85" />
+                <ellipse cx="488" cy="168" rx="11.5" ry="8.2" transform="rotate(-6 488 168)" fill="url(#staticPizzaPepperoni)" stroke="#5c0d0b" stroke-width="1.3" />
+                <path d="M512 182 Q523 171 533 181 Q523 191 512 182 Z" fill="#1e9649" />
+              </g>
+            </g>
+            <path d="M386 112 Q378 96 388 80" fill="none" stroke="#fff3d1" stroke-width="2.2" stroke-linecap="round" class="anim-food-steam" />
+            <path d="M456 104 Q448 86 458 70" fill="none" stroke="#fff3d1" stroke-width="2.2" stroke-linecap="round" class="anim-food-steam-delay" />
+          </svg>
+        </div>
+        <div
+          class="absolute inset-0 pointer-events-none"
+          style="background: linear-gradient(90deg, rgba(9, 8, 7, 0.92) 0%, rgba(9, 8, 7, 0.64) 58%, rgba(9, 8, 7, 0.25) 100%);"
+          aria-hidden="true"
+        ></div>
+        <div class="relative z-10 h-full p-4 flex flex-col justify-between">
+          <div>
+            <h2 class="font-script text-4xl font-bold gold-gradient-text leading-none">Пици</h2>
+            <p class="text-xs sm:text-sm font-medium text-[#fff4de] mt-1.5 max-w-[195px]">
+              Голям избор, неустоим вкус!
+            </p>
+          </div>
+          <div>
+            <span class="gold-pill-btn rounded-full px-4 py-1.5 text-xs font-extrabold inline-flex items-center gap-1.5">
+              <span>Разгледай менюто</span>
+              <span aria-hidden="true">→</span>
+            </span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Card 2: Мекици -->
+      <a href="#cat-mekitsi" class="gold-frame-card rounded-2xl overflow-hidden flex flex-col justify-between h-52">
+        <div class="static-scene-mekitsi absolute inset-0 w-full h-full" aria-hidden="true">
+          <svg viewBox="0 0 600 320" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
+            <defs>
+              <linearGradient id="staticMekitsaDough" x1="0" y1="0" x2="0.4" y2="1">
+                <stop offset="0%" stop-color="#f7ce6b" />
+                <stop offset="52%" stop-color="#df8f1c" />
+                <stop offset="100%" stop-color="#7c3805" />
+              </linearGradient>
+              <linearGradient id="staticMekitsaPuff" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ffe499" />
+                <stop offset="100%" stop-color="#8c4207" />
+              </linearGradient>
+            </defs>
+            <ellipse cx="415" cy="246" rx="156" ry="26" fill="#050403" opacity="0.72" />
+            <g transform="translate(274, 58) rotate(-14)">
+              <path d="M18 118 C4 82, 24 32, 68 18 C108 6, 152 24, 174 66 C192 102, 176 154, 134 172 C88 190, 34 160, 18 118 Z" fill="url(#staticMekitsaDough)" stroke="#6e3004" stroke-width="2.8" />
+              <ellipse cx="88" cy="76" rx="34" ry="20" fill="url(#staticMekitsaPuff)" opacity="0.85" />
+              <path d="M52 54 Q88 38 134 58 Q112 72 74 68 Z" fill="#fffdf7" opacity="0.58" />
+            </g>
+            <g transform="translate(338, 70) rotate(-4)">
+              <path d="M16 124 C2 86, 26 28, 74 16 C118 4, 162 28, 182 72 C198 110, 178 164, 132 180 C82 196, 32 164, 16 124 Z" fill="url(#staticMekitsaDough)" stroke="#6e3004" stroke-width="2.8" />
+              <ellipse cx="94" cy="72" rx="38" ry="22" fill="url(#staticMekitsaPuff)" opacity="0.88" />
+              <ellipse cx="132" cy="118" rx="30" ry="19" fill="url(#staticMekitsaPuff)" opacity="0.8" />
+              <path d="M54 48 Q96 32 146 56 Q116 74 72 68 Z" fill="#fffdf7" opacity="0.64" />
+            </g>
+            <g transform="translate(402, 86) rotate(9)">
+              <path d="M16 118 C4 82, 26 28, 72 18 C114 8, 156 30, 174 72 C188 108, 168 158, 124 172 C78 186, 30 156, 16 118 Z" fill="url(#staticMekitsaDough)" stroke="#6e3004" stroke-width="2.8" />
+              <ellipse cx="90" cy="74" rx="34" ry="20" fill="url(#staticMekitsaPuff)" opacity="0.85" />
+              <path d="M52 52 Q92 38 136 58 Q108 74 68 68 Z" fill="#fffdf7" opacity="0.6" />
+            </g>
+          </svg>
+        </div>
+        <div
+          class="absolute inset-0 pointer-events-none"
+          style="background: linear-gradient(90deg, rgba(9, 8, 7, 0.92) 0%, rgba(9, 8, 7, 0.64) 58%, rgba(9, 8, 7, 0.25) 100%);"
+          aria-hidden="true"
+        ></div>
+        <div class="relative z-10 h-full p-4 flex flex-col justify-between">
+          <div>
+            <h2 class="font-script text-4xl font-bold gold-gradient-text leading-none">Мекици</h2>
+            <p class="text-xs sm:text-sm font-medium text-[#fff4de] mt-1.5 max-w-[215px]">
+              Български златисти мекици с пухкаво тесто и любими добавки!
+            </p>
+          </div>
+          <div>
+            <span class="gold-pill-btn rounded-full px-4 py-1.5 text-xs font-extrabold inline-flex items-center gap-1.5">
+              <span>Разгледай менюто</span>
+              <span aria-hidden="true">→</span>
+            </span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Card 3: Хотдог -->
+      <a href="#cat-hotdog" class="gold-frame-card rounded-2xl overflow-hidden flex flex-col justify-between h-52">
+        <div class="static-scene-hotdog absolute inset-0 w-full h-full" aria-hidden="true">
+          <svg viewBox="0 0 600 320" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
+            <defs>
+              <linearGradient id="staticBunGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f8d07c" />
+                <stop offset="48%" stop-color="#cf8426" />
+                <stop offset="88%" stop-color="#85450c" />
+                <stop offset="100%" stop-color="#472105" />
+              </linearGradient>
+              <linearGradient id="staticSausageGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ef7454" />
+                <stop offset="45%" stop-color="#bf3b22" />
+                <stop offset="85%" stop-color="#7d1c0d" />
+                <stop offset="100%" stop-color="#470c04" />
+              </linearGradient>
+              <radialGradient id="hotdogWarmAura" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#f7b733" stop-opacity="0.38" />
+                <stop offset="100%" stop-color="#d47a14" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <ellipse cx="412" cy="248" rx="160" ry="28" fill="url(#hotdogWarmAura)" class="anim-ember-glow" />
+            <ellipse cx="410" cy="248" rx="150" ry="24" fill="#050403" opacity="0.76" />
+            <g transform="rotate(-10 360 175)">
+              <g class="anim-hotdog-food">
+                <!-- Bottom toasted brioche bun -->
+                <rect x="234" y="166" width="268" height="46" rx="23" fill="url(#staticBunGrad)" stroke="#4d2405" stroke-width="2.4" />
+                <path d="M254 202 Q368 210 482 202" fill="none" stroke="#ffeaad" stroke-width="2" stroke-linecap="round" opacity="0.45" />
+                <!-- Plump glazed frankfurter with grill marks -->
+                <rect x="220" y="142" width="294" height="36" rx="18" fill="url(#staticSausageGrad)" stroke="#450c04" stroke-width="2.4" />
+                <line x1="238" y1="150" x2="496" y2="150" stroke="#ff9d82" stroke-width="2.2" stroke-linecap="round" opacity="0.45" />
+                <path d="M272 145 L281 175 M324 145 L333 175 M376 145 L385 175 M428 145 L437 175 M476 145 L484 175" stroke="#3b0903" stroke-width="3.2" stroke-linecap="round" opacity="0.62" />
+                <!-- Top toasted sesame bun -->
+                <path d="M234 152 C234 120, 272 112, 368 112 C464 112, 502 120, 502 152 C460 143, 276 143, 234 152 Z" fill="url(#staticBunGrad)" stroke="#4d2405" stroke-width="2.4" />
+                <path d="M256 126 Q368 116 480 126" fill="none" stroke="#fff0be" stroke-width="2.4" stroke-linecap="round" opacity="0.52" />
+                <!-- Sesame seeds -->
+                <ellipse cx="282" cy="129" rx="4.6" ry="2.2" transform="rotate(-14 282 129)" fill="#fff4d4" />
+                <ellipse cx="312" cy="122" rx="4.6" ry="2.2" transform="rotate(10 312 122)" fill="#fff4d4" />
+                <ellipse cx="344" cy="126" rx="4.6" ry="2.2" transform="rotate(-8 344 126)" fill="#fff4d4" />
+                <ellipse cx="376" cy="120" rx="4.6" ry="2.2" transform="rotate(6 376 120)" fill="#fff4d4" />
+                <ellipse cx="408" cy="124" rx="4.6" ry="2.2" transform="rotate(-12 408 124)" fill="#fff4d4" />
+                <ellipse cx="440" cy="121" rx="4.6" ry="2.2" transform="rotate(12 440 121)" fill="#fff4d4" />
+                <ellipse cx="468" cy="129" rx="4.6" ry="2.2" transform="rotate(-10 468 129)" fill="#fff4d4" />
+                <!-- Rich mustard & ketchup ribbons -->
+                <g class="anim-hotdog-drizzle">
+                  <path d="M242 155 Q268 142 294 155 T346 155 T398 155 T450 155 T492 155" fill="none" stroke="#f7cb25" stroke-width="6.5" stroke-linecap="round" />
+                  <path d="M242 153.5 Q268 140.5 294 153.5 T346 153.5 T398 153.5 T450 153.5 T492 153.5" fill="none" stroke="#fff085" stroke-width="1.8" stroke-linecap="round" opacity="0.7" />
+                  <path d="M248 165 Q274 177 300 165 T352 165 T404 165 T456 165 T486 165" fill="none" stroke="#de262c" stroke-width="5.8" stroke-linecap="round" />
+                  <path d="M248 163.5 Q274 175.5 300 163.5 T352 163.5 T404 163.5 T456 163.5 T486 163.5" fill="none" stroke="#ff7a7e" stroke-width="1.6" stroke-linecap="round" opacity="0.6" />
+                </g>
+              </g>
+            </g>
+            <path d="M332 100 Q324 82 335 66" fill="none" stroke="#fff3d1" stroke-width="2.2" stroke-linecap="round" class="anim-food-steam" />
+            <path d="M416 94 Q408 76 419 60" fill="none" stroke="#fff3d1" stroke-width="2.2" stroke-linecap="round" class="anim-food-steam-delay" />
+          </svg>
+        </div>
+        <div
+          class="absolute inset-0 pointer-events-none"
+          style="background: linear-gradient(90deg, rgba(9, 8, 7, 0.92) 0%, rgba(9, 8, 7, 0.6) 58%, rgba(9, 8, 7, 0.22) 100%);"
+          aria-hidden="true"
+        ></div>
+        <div class="relative z-10 h-full p-4 flex flex-col justify-between">
+          <div>
+            <h2 class="font-script text-4xl font-bold gold-gradient-text leading-none">Хотдог</h2>
+            <p class="text-xs sm:text-sm font-medium text-[#fff4de] mt-1.5 max-w-[195px]">
+              Класика, която винаги печели!
+            </p>
+          </div>
+          <div>
+            <span class="gold-pill-btn rounded-full px-4 py-1.5 text-xs font-extrabold inline-flex items-center gap-1.5">
+              <span>Разгледай менюто</span>
+              <span aria-hidden="true">→</span>
+            </span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Card 4: Джобове -->
+      <a href="#cat-sandvichi" class="gold-frame-card rounded-2xl overflow-hidden flex flex-col justify-between h-52">
+        <div class="static-scene-pocket absolute inset-0 w-full h-full" aria-hidden="true">
+          <svg viewBox="0 0 600 320" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
+            <defs>
+              <linearGradient id="staticPocketCrust" x1="0" y1="0" x2="0.2" y2="1">
+                <stop offset="0%" stop-color="#f7ce74" />
+                <stop offset="50%" stop-color="#cb8022" />
+                <stop offset="88%" stop-color="#804009" />
+                <stop offset="100%" stop-color="#421e04" />
+              </linearGradient>
+              <linearGradient id="staticPocketInner" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fff0bd" />
+                <stop offset="100%" stop-color="#d99432" />
+              </linearGradient>
+              <linearGradient id="staticPocketMeat" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#c9522a" />
+                <stop offset="55%" stop-color="#8c2b12" />
+                <stop offset="100%" stop-color="#4f1406" />
+              </linearGradient>
+              <linearGradient id="staticPocketCheese" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ffea99" />
+                <stop offset="100%" stop-color="#e3a524" />
+              </linearGradient>
+              <radialGradient id="pocketWarmAura" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#f5b83d" stop-opacity="0.38" />
+                <stop offset="100%" stop-color="#c97b14" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <ellipse cx="415" cy="252" rx="162" ry="26" fill="url(#pocketWarmAura)" class="anim-ember-glow" />
+            <ellipse cx="415" cy="252" rx="152" ry="24" fill="#050404" opacity="0.76" />
+            <g transform="rotate(-3 410 175)">
+              <g class="anim-pocket-food">
+                <!-- Golden pita pocket shell -->
+                <path d="M254 186 C254 136, 325 110, 420 110 C506 110, 560 140, 560 184 C560 216, 512 230, 412 230 C312 230, 254 216, 254 186 Z" fill="url(#staticPocketCrust)" stroke="#4d2405" stroke-width="2.5" />
+                <!-- Blistered crust highlights -->
+                <ellipse cx="308" cy="134" rx="11" ry="4.5" transform="rotate(-22 308 134)" fill="#5c2b07" opacity="0.62" />
+                <ellipse cx="430" cy="118" rx="14" ry="4.5" transform="rotate(2 430 118)" fill="#5c2b07" opacity="0.62" />
+                <ellipse cx="516" cy="142" rx="11" ry="4.5" transform="rotate(20 516 142)" fill="#5c2b07" opacity="0.58" />
+                <!-- Warm open pocket interior -->
+                <path d="M274 178 C294 142, 355 128, 426 128 C494 128, 536 146, 544 178 C488 166, 336 166, 274 178 Z" fill="url(#staticPocketInner)" />
+                <!-- Melted golden cheese layer -->
+                <path d="M292 174 C318 150, 372 142, 428 142 C482 142, 518 152, 532 174 C474 163, 348 163, 292 174 Z" fill="url(#staticPocketCheese)" />
+                <!-- Generous layered roasted meat slices & grain texture -->
+                <ellipse cx="332" cy="158" rx="35" ry="13.5" transform="rotate(-9 332 158)" fill="url(#staticPocketMeat)" stroke="#3b0d04" stroke-width="1.7" />
+                <path d="M308 156 Q332 151 356 157" fill="none" stroke="#ff9673" stroke-width="1.4" opacity="0.65" />
+                <ellipse cx="388" cy="152" rx="40" ry="14.5" transform="rotate(4 388 152)" fill="url(#staticPocketMeat)" stroke="#3b0d04" stroke-width="1.7" />
+                <path d="M360 150 Q388 145 416 151" fill="none" stroke="#ff9673" stroke-width="1.4" opacity="0.65" />
+                <ellipse cx="446" cy="154" rx="38" ry="13.5" transform="rotate(-5 446 154)" fill="url(#staticPocketMeat)" stroke="#3b0d04" stroke-width="1.7" />
+                <path d="M420 152 Q446 147 472 153" fill="none" stroke="#ff9673" stroke-width="1.4" opacity="0.65" />
+                <ellipse cx="498" cy="161" rx="30" ry="11.5" transform="rotate(9 498 161)" fill="url(#staticPocketMeat)" stroke="#3b0d04" stroke-width="1.7" />
+                <!-- Crisp herbs & tomato accents -->
+                <circle cx="348" cy="152" r="3.4" fill="#28a74e" />
+                <circle cx="408" cy="147" r="3.6" fill="#28a74e" />
+                <circle cx="468" cy="150" r="3.2" fill="#28a74e" />
+                <circle cx="372" cy="162" r="3" fill="#d93829" />
+                <circle cx="432" cy="161" r="3" fill="#d93829" />
+                <!-- Front lip of toasted pita bread -->
+                <path d="M254 186 C298 165, 516 165, 560 184 C556 216, 502 230, 412 230 C322 230, 258 216, 254 186 Z" fill="url(#staticPocketCrust)" stroke="#4d2405" stroke-width="2.5" />
+                <path d="M276 192 Q412 180 540 192" fill="none" stroke="#ffeaad" stroke-width="2" stroke-linecap="round" opacity="0.45" />
+              </g>
+            </g>
+            <path d="M364 102 Q356 84 367 68" fill="none" stroke="#fff3d1" stroke-width="2.2" stroke-linecap="round" class="anim-food-steam" />
+            <path d="M446 102 Q438 84 449 68" fill="none" stroke="#fff3d1" stroke-width="2.2" stroke-linecap="round" class="anim-food-steam-delay" />
+          </svg>
+        </div>
+        <div
+          class="absolute inset-0 pointer-events-none"
+          style="background: linear-gradient(90deg, rgba(9, 8, 7, 0.92) 0%, rgba(9, 8, 7, 0.64) 58%, rgba(9, 8, 7, 0.25) 100%);"
+          aria-hidden="true"
+        ></div>
+        <div class="relative z-10 h-full p-4 flex flex-col justify-between">
+          <div>
+            <h2 class="font-script text-4xl font-bold gold-gradient-text leading-none">Джобове</h2>
+            <p class="text-xs sm:text-sm font-medium text-[#fff4de] mt-1.5 max-w-[205px]">
+              Джобове — хрупкави отвън, сочни отвътре!
+            </p>
+          </div>
+          <div>
+            <span class="gold-pill-btn rounded-full px-4 py-1.5 text-xs font-extrabold inline-flex items-center gap-1.5">
+              <span>Разгледай менюто</span>
+              <span aria-hidden="true">→</span>
+            </span>
+          </div>
+        </div>
+      </a>
+    </section>
+
+    <!-- Trust / Value Strip -->
+    <section aria-label="Нашите предимства" class="mt-5 rounded-2xl border border-[#e8c470]/30 bg-[#0e0b08] px-4 py-3.5">
+      <div class="flex flex-wrap items-center justify-between gap-4 text-xs sm:text-sm">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-full border border-[#e8c470]/60 text-[#f5df9e] flex items-center justify-center shrink-0" aria-hidden="true">🏅</span>
+          <span class="font-semibold text-[#f5ebd6]">Високо качество и свежи продукти</span>
+        </div>
+
+        <span class="hidden xl:inline-block h-6 w-px bg-[#e8c470]/25" aria-hidden="true"></span>
+
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-full border border-[#e8c470]/60 text-[#f5df9e] flex items-center justify-center shrink-0" aria-hidden="true">🥐</span>
+          <span class="font-semibold text-[#f5ebd6]">Топли закуски направени с любов</span>
+        </div>
+
+        <span class="hidden xl:inline-block h-6 w-px bg-[#e8c470]/25" aria-hidden="true"></span>
+
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-full border border-[#e8c470]/60 text-[#f5df9e] flex items-center justify-center shrink-0" aria-hidden="true">💛</span>
+          <span class="font-semibold text-[#f5ebd6]">С любов към храната</span>
+        </div>
+
+        <span class="hidden xl:inline-block h-6 w-px bg-[#e8c470]/25" aria-hidden="true"></span>
+
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-full border border-[#e8c470]/60 text-[#f5df9e] flex items-center justify-center shrink-0" aria-hidden="true">👍</span>
+          <span class="font-semibold text-[#f5ebd6]">Доволни клиенти в Козлодуй</span>
+        </div>
+
+        <span class="hidden xl:inline-block h-6 w-px bg-[#e8c470]/25" aria-hidden="true"></span>
+
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-full border border-[#e8c470]/60 text-[#f5df9e] flex items-center justify-center shrink-0" aria-hidden="true">📍</span>
+          <span class="font-semibold text-[#f5ebd6]">ул. Освободител 71, Козлодуй</span>
+        </div>
+
+        <div class="flex items-center gap-2 ml-auto sm:ml-0">
+          <span class="font-script text-xl sm:text-2xl text-[#f5df9e]">Следвайте ни:</span>
+          <a href="https://www.facebook.com/share/1iezvn3ruM/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Facebook на Da Fratelli" title="Facebook страница" class="w-8 h-8 rounded-full bg-[#1877F2] text-white font-extrabold text-sm flex items-center justify-center">
+            f
+          </a>
+          <a href="https://www.instagram.com/da_fratelli?bqrl=cWx1eTZjc3pmaTR4" target="_blank" rel="noopener noreferrer" aria-label="Instagram на Da Fratelli" title="Instagram профил" class="w-8 h-8 rounded-full bg-gradient-to-tr from-[#f9ce34] via-[#ee2a7b] to-[#6228d7] text-white font-bold text-xs flex items-center justify-center">
+            IG
+          </a>
+          <a href="https://www.google.com/maps/search/?api=1&query=%D1%83%D0%BB.+%D0%9E%D1%81%D0%B2%D0%BE%D0%B1%D0%BE%D0%B4%D0%B8%D1%82%D0%B5%D0%BB+71%2C+%D0%9A%D0%BE%D0%B7%D0%BB%D0%BE%D0%B4%D1%83%D0%B9" target="_blank" rel="noopener noreferrer" aria-label="Местоположение на Da Fratelli — ул. Освободител 71, Козлодуй" title="Местоположение: ул. Освободител 71, Козлодуй" class="w-8 h-8 rounded-full bg-[#18130e] border border-[#e8c470]/60 text-[#f5df9e] text-sm flex items-center justify-center">
+            📍
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Complete Interactive Menu Section -->
+    <section id="menu-section" aria-label="Пълно меню на Da Fratelli" class="mt-8">
+      <div class="text-center mb-6">
+        <p class="text-[11px] sm:text-xs uppercase tracking-[0.32em] text-[#e8c470] font-semibold">
+          Прясно изпечено всеки ден в Козлодуй
+        </p>
+        <h2 class="font-script text-5xl sm:text-6xl font-bold gold-gradient-text mt-1">
+          Пълно Меню
+        </h2>
+        <div class="tricolor-bar w-48 mx-auto mt-2" aria-hidden="true"></div>
+      </div>
+
+      <!-- Filter Chips & Search Bar -->
+      <div class="gold-frame-card rounded-2xl p-3.5 sm:p-4 mb-5 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Филтриране на категориите">
+          <button type="button" data-filter="all" class="filter-chip active rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-semibold cursor-pointer">
+            Всички (6)
+          </button>
+          <button type="button" data-filter="pizzi" class="filter-chip rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-semibold cursor-pointer">
+            Пици
+          </button>
+          <button type="button" data-filter="zakuski" class="filter-chip rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-semibold cursor-pointer">
+            Закуски
+          </button>
+          <button type="button" data-filter="mekitsi" class="filter-chip rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-semibold cursor-pointer">
+            Мекици
+          </button>
+          <button type="button" data-filter="kozunatsi" class="filter-chip rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-semibold cursor-pointer">
+            Козунаци
+          </button>
+          <button type="button" data-filter="sandvichi" class="filter-chip rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-semibold cursor-pointer">
+            Сандвичи и Джобове
+          </button>
+          <button type="button" data-filter="hotdog" class="filter-chip rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-semibold cursor-pointer">
+            Хотдог и Други
+          </button>
+        </div>
+
+        <input
+          id="menuSearch"
+          type="search"
+          placeholder="Търси продукт, добавка или цена..."
+          aria-label="Търси продукт, добавка или цена"
+          class="w-full lg:w-72 rounded-full bg-[#090807] border border-[#e8c470]/40 focus:border-[#f5df9e] focus:outline-none px-4 py-2 text-xs sm:text-sm text-[#fcf6ea] placeholder-[#9f9076]"
+        />
+      </div>
+
+      <!-- Optional EUR Order Estimator Bar (non-checkout helper for calling 0892961335) -->
+      <div id="orderEstimatorBar" aria-label="Ориентировъчна сума за поръчка" class="gold-frame-card rounded-2xl p-3.5 sm:p-4 mb-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
+        <div class="space-y-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-extrabold uppercase tracking-[0.18em] text-[#f5df9e]">Бърз калкулатор за поръчка</span>
+            <span id="estimatorCountBadge" class="price-tag rounded-full px-2.5 py-0.5 text-xs font-extrabold">0 избрани • 0,00 €</span>
+          </div>
+          <p id="estimatorSummaryText" class="text-xs text-[#cbbd9f]">
+            Кликнете върху позиции от менюто, за да изчислите ориентировъчна сума в евро и да я копирате преди обаждане на 0892961335.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button type="button" id="copyEstimateBtn" class="rounded-full border border-[#e8c470]/50 bg-[#17120c] px-3.5 py-1.5 text-xs font-bold text-[#f5df9e] hover:bg-[#e8c470]/15 cursor-pointer">
+            Копирай избора
+          </button>
+          <button type="button" id="clearEstimateBtn" class="rounded-full border border-[#e8c470]/30 px-3 py-1.5 text-xs font-semibold text-[#cbbd9f] hover:text-[#fcf6ea] cursor-pointer">
+            Изчисти
+          </button>
+          <a href="tel:0892961335" class="gold-pill-btn rounded-full px-4 py-1.5 text-xs font-extrabold inline-flex items-center gap-1.5">
+            <span>📞</span>
+            <span>Поръчай 0892961335</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Feedback Banner (replaces alert/confirm) -->
+      <div id="feedbackBanner" role="status" aria-live="polite" class="hidden mb-5 rounded-2xl border border-[#f5df9e]/60 bg-[#1b150e] px-4 py-2.5 text-xs sm:text-sm font-semibold text-[#f5df9e] flex items-center justify-between gap-3">
+        <span id="feedbackBannerText"></span>
+        <button type="button" id="closeFeedbackBtn" aria-label="Затвори съобщението" class="text-[#cbbd9f] hover:text-[#fcf6ea] font-bold px-2 cursor-pointer">✕</button>
+      </div>
+
+      <!-- Menu Cards Grid -->
+      <div id="menuCardsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+
+        <!-- 1. Пици -->
+        <article id="cat-pizzi" data-category="pizzi" class="menu-category-card gold-frame-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between">
+          <div>
+            <div class="category-photo-banner">
+              <div class="static-scene-pizza w-full h-full" aria-hidden="true">
+                <svg viewBox="0 0 640 220" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
+                  <defs>
+                    <linearGradient id="staticPizzaBannerCrust" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#f7cf79" />
+                      <stop offset="52%" stop-color="#c97e22" />
+                      <stop offset="88%" stop-color="#7c3d0a" />
+                      <stop offset="100%" stop-color="#3c1b05" />
+                    </linearGradient>
+                    <radialGradient id="staticPizzaBannerCheese" cx="48%" cy="46%" r="58%">
+                      <stop offset="0%" stop-color="#fff4c9" />
+                      <stop offset="48%" stop-color="#f6c74b" />
+                      <stop offset="84%" stop-color="#e37f24" />
+                      <stop offset="100%" stop-color="#b8341c" />
+                    </radialGradient>
+                    <radialGradient id="staticPizzaBannerPepperoni" cx="35%" cy="32%" r="65%">
+                      <stop offset="0%" stop-color="#f25749" />
+                      <stop offset="65%" stop-color="#c4221d" />
+                      <stop offset="100%" stop-color="#75100e" />
+                    </radialGradient>
+                  </defs>
+                  <ellipse cx="465" cy="182" rx="146" ry="18" fill="#050403" opacity="0.74" />
+                  <g class="anim-pizza-food">
+                    <ellipse cx="465" cy="124" rx="120" ry="64" fill="url(#staticPizzaBannerCrust)" stroke="#472104" stroke-width="2.2" />
+                    <ellipse cx="404" cy="86" rx="10" ry="3.8" transform="rotate(-14 404 86)" fill="#361804" opacity="0.72" />
+                    <ellipse cx="458" cy="68" rx="12" ry="3.8" transform="rotate(-2 458 68)" fill="#361804" opacity="0.75" />
+                    <ellipse cx="516" cy="76" rx="11" ry="4" transform="rotate(14 516 76)" fill="#361804" opacity="0.7" />
+                    <ellipse cx="465" cy="124" rx="100" ry="52" fill="url(#staticPizzaBannerCheese)" />
+                    <path d="M402 102 Q445 84 496 94 Q526 102 536 124 Q504 110 456 110 Q420 110 402 102 Z" fill="#fff8dc" opacity="0.5" />
+                    <ellipse cx="426" cy="108" r="10.5" ry="7.5" transform="rotate(-10 426 108)" fill="url(#staticPizzaBannerPepperoni)" stroke="#5c0d0b" stroke-width="1.2" />
+                    <ellipse cx="486" cy="100" r="10" ry="7.2" transform="rotate(8 486 100)" fill="url(#staticPizzaBannerPepperoni)" stroke="#5c0d0b" stroke-width="1.2" />
+                    <ellipse cx="438" cy="144" r="10" ry="7.2" transform="rotate(-6 438 144)" fill="url(#staticPizzaBannerPepperoni)" stroke="#5c0d0b" stroke-width="1.2" />
+                    <path d="M452 122 Q462 110 472 122 Q462 132 452 122 Z" fill="#1e9649" />
+                    <path d="M482 132 Q492 121 502 132 Q492 141 482 132 Z" fill="#1e9649" />
+                    <g class="anim-pizza-slice">
+                      <path d="M465 124 L548 82 C568 102, 572 126, 562 146 Z" fill="url(#staticPizzaBannerCrust)" stroke="#472104" stroke-width="2" />
+                      <path d="M470 124 L542 88 C558 104, 561 124, 554 140 Z" fill="#ffe17d" />
+                      <ellipse cx="520" cy="116" rx="9.5" ry="6.8" transform="rotate(-6 520 116)" fill="url(#staticPizzaBannerPepperoni)" stroke="#5c0d0b" stroke-width="1.2" />
+                    </g>
+                  </g>
+                  <path d="M432 76 Q426 62 435 50" fill="none" stroke="#fff3d1" stroke-width="2" stroke-linecap="round" class="anim-food-steam" />
+                  <path d="M488 70 Q482 56 491 44" fill="none" stroke="#fff3d1" stroke-width="2" stroke-linecap="round" class="anim-food-steam-delay" />
+                </svg>
+              </div>
+              <div class="category-photo-scrim">
+                <div>
+                  <span class="text-[10px] uppercase tracking-[0.25em] text-[#e8c470] block">Категория 01</span>
+                  <h3 class="font-script text-4xl font-bold gold-gradient-text leading-none">Пици</h3>
+                </div>
+                <span class="text-[11px] font-semibold text-[#f5df9e] bg-[#090807]/80 border border-[#e8c470]/35 rounded-full px-2.5 py-0.5">
+                  Малка &amp; Голяма
+                </span>
+              </div>
+            </div>
+
+            <ul class="space-y-2.5">
+              <li data-search="пици малка пица 3,00 3.00" data-item-name="Малка пица" data-item-price="3.00" class="menu-item-row rounded-xl border border-transparent px-3 py-2 flex items-center justify-between gap-2 cursor-pointer">
+                <span class="text-sm font-semibold text-[#fcf6ea]">Малка пица</span>
+                <span class="price-tag rounded-full px-3 py-0.5 text-xs sm:text-sm font-extrabold">3,00 €</span>
+              </li>
+              <li data-search="пици голяма пица 5,00 5.00" data-item-name="Голяма пица" data-item-price="5.00" class="menu-item-row rounded-xl border border-transparent px-3 py-2 flex items-center justify-between gap-2 cursor-pointer">
+                <span class="text-sm font-semibold text-[#fcf6ea]">Голяма пица</span>
+                <span class="price-tag rounded-full px-3 py-0.5 text-xs sm:text-sm font-extrabold">5,00 €</span>
+              </li>
+              <li data-search="пици пица парче 2,00 2.00" data-item-name="Пица парче" data-item-price="2.00" class="menu-item-row rounded-xl border border-transparent px-3 py-2 flex items-center justify-between gap-2 cursor-pointer">
+                <span class="text-sm font-semibold text-[#fcf6ea]">Пица парче</span>
+                <span class="price-tag rounded-full px-3 py-0.5 text-xs sm:text-sm font-extrabold">2,00 €</span>
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- 2. Закуски -->
+        <article id="cat-zakuski" data-category="zakuski" class="menu-category-card gold-frame-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between">
+          <div>
+            <div class="category-photo-banner">
+              <img
+                src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80"
+                data-fallback="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=800&q=80"
+                alt="Топли закуски — кренвиршка, саламка, каймерка и сиренка"
+                class="culinary-photo"
+              />
+              <div class="category-photo-scrim">
+                <div>
+                  <span class="text-[10px] uppercase tracking-[0.25em] text-[#e8c470] block">Категория 02</span>
+                  <h3 class="font-script text-4xl font-bold gold-gradient-text leading-none">Закуски</h3>
+                </div>
+                <span class="text-[11px] font-semibold text-[#f5df9e] bg-[#090807]/80 border border-[#e8c470]/35 rounded-full px-2.5 py-0.5">
+                  Топли закуски
+                </span>
+              </div>
+            </div>
+
+            <ul class="space-y-2.5">
+              <li data-search="закуски кренвиршка 1,80 1.80" data-item-name="Кренвиршка" data-item-price="1.80" class="menu-item-row rounded-xl border border-transparent px-3 py-2 flex items-center justify-between gap-2 cursor-pointer">
+                <span class="text-sm font-semibold text-[#fcf6ea]">Кренвиршка</span>
+                <span class="price-tag rounded-full px-3 py-0.5 text-xs sm:text-sm font-extrabold">1,80 €</span>
+              </li>
+              <li data-search="закуски саламка 2,00 2.00" data-item-name="Саламка" data-item-price="2.00" class="menu-item-row rounded-xl border border-transparent px-3 py-2 flex items-center justify-between gap-2 cursor-pointer">
+                <span class="text-sm font-semibold text-[#fcf6ea]">Саламка</span>
+                <span class="price-tag rounded-full px-3 py-0.5 text-xs sm:text-sm font-extrabold">2,00 €</span>
+              </li>
+              <li data-search="закуски каймерка 2,45 2.45" data-item-name="Каймерка" data-item-price="2.45" class="menu-item-row rounded-xl border border-transparent px-3 py-2 flex items-center justify-between gap-2 cursor-pointer">
+                <span class="text-sm font-semibold text-[#fcf6ea]">Каймерка</span>
+                <span class="price-tag rounded-full px-3 py-0.5 text-xs sm:text-sm font-extrabold">2,45 €</span>
+              </li>
+              <li data-search="закуски сиренка 2,10 2.10" data-item-name="Сиренка" data-item-price="2.10" class="menu-item-row rounded-xl border border-transparent px-3 py-2 flex items-center justify-between gap-2 cursor-pointer">
+                <span class="text-sm font-semibold text-[#fcf6ea]">Сиренка</span>
+                <span class="price-tag rounded-full px-3 py-0.5 text-xs sm:text-sm font-extrabold">2,10 €</span>
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- 3. Мекици -->
+        <article id="cat-mekitsi" data-category="mekitsi" class="menu-category-card gold-frame-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between">
+          <div>
+            <div class="category-photo-banner">
+              <div class="static-scene-mekitsi w-full h-full" aria-hidden="true">
+                <svg viewBox="0 0 640 220" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
+                  <defs>
+                    <linearGradient id="staticMekitsaBannerDough" x1="0" y1="0" x2="0.4" y2="1">
+                      <stop offset="0%" stop-color="#f7ce6b" />
+                      <stop offset="52%" stop-color="#df8f1c" />
+                      <stop offset="100%" stop-color="#7c3805" />
+                    </linearGradient>
+                    <linearGradient id="staticMekitsaBannerPuff" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#ffe499" />
+                      <stop offset="100%" stop-color="#8c4207" />
+                    </linearGradient>
+                  </defs>
+                  <ellipse cx="458" cy="178" rx="154" ry="18" fill="#050403" opacity="0.72" />
+                  <g transform="translate(316, 36) rotate(-14)">
+                    <path d="M16 94 C4 64, 20 24, 56 14 C88 4, 124 18, 142 52 C156 80, 144 122, 110 136 C72 150, 28 126, 16 94 Z" fill="url(#staticMekitsaBannerDough)" stroke="#6e3004" stroke-width="2.4" />
+                    <ellipse cx="72" cy="60" rx="28" ry="16" fill="url(#staticMekitsaBannerPuff)" opacity="0.85" />
+                    <path d="M42 42 Q72 30 110 46 Q92 58 60 54 Z" fill="#fffdf7" opacity="0.58" />
+                  </g>
+                  <g transform="translate(372, 46) rotate(-4)">
+                    <path d="M14 98 C2 68, 22 22, 60 12 C96 2, 132 22, 148 56 C162 86, 146 130, 108 142 C68 156, 26 130, 14 98 Z" fill="url(#staticMekitsaBannerDough)" stroke="#6e3004" stroke-width="2.4" />
+                    <ellipse cx="76" cy="56" rx="30" ry="18" fill="url(#staticMekitsaBannerPuff)" opacity="0.88" />
+                    <path d="M44 38 Q78 26 118 44 Q94 58 58 54 Z" fill="#fffdf7" opacity="0.64" />
+                  </g>
+                  <g transform="translate(428, 60) rotate(9)">
+                    <path d="M14 94 C4 64, 22 22, 58 14 C92 6, 126 24, 140 56 C152 86, 136 126, 100 138 C64 148, 24 124, 14 94 Z" fill="url(#staticMekitsaBannerDough)" stroke="#6e3004" stroke-width="2.4" />
+                    <ellipse cx="72" cy="58" rx="28" ry="16" fill="url(#staticMekitsaBannerPuff)" opacity="0.85" />
+                    <path d="M42 40 Q74 30 110 46 Q88 58 56 54 Z" fill="#fffdf7" opacity="0.6" />
+                  </g>
+                </svg>
+              </div>
+              <div class="category-photo-scrim">
+                <div>
+                  <span class="text-[10px] uppercase tracking-[0.25em] text-[#e8c470] block">Категория 03</span>
+                  <h3 class="font-script text-4xl font-bold gold-gradient-text leading-none">Мекици</h3>
+                </div>
+                <span class="text-[11px] font-semibold text-[#f5df9e] bg-[#090807]/80 border border-[#e8c470]/35 rounded-full px-2.5 py-0.5">
+                  Български златисти мекици
+                </span>
+              </div>
+            </div>
+
+            <ul class="space-y-2.5">
+              <li data-search="мекици български златисти мекици голяма 1,50 1.50" data-item-name="Български златисти мекици — Голяма" data-item-price="1.50" class="menu-item-row rounded-xl border border-transparent px-3 py-2 flex items-center justify-between gap-2 cursor-pointer">
+                <span class="text-sm font-bold text-[#f5df9e]">Голяма</span>
+                <span class="price-tag rounded-full px-3 py-0.5 text-xs sm:text-sm font-extrabold">1,50 €</span>
+              </li>
+            </ul>
+
+            <div class="mt-4 pt-3.5 border-t border-[#e8c470]/25">
+              <p class="text-xs font-extrabold uppercase tracking-[0.18em] text-[#f5df9e] mb-2">Добавки към български златисти мекици:</p>
+              <ul class="space-y-2">
+                <li data-search="мекици български златисти мекици добавки със сирене 2,25 2.25" data-item-name="Мекица със сирене" data-item-price="2.25" class="menu-item-row rounded-xl border border-transparent px-3 py-1.5 flex items-center justify-between gap-2 cursor-pointer">
+                  <span class="text-xs sm:text-sm text-[#f5ebd6]">+ със сирене</span>
+                  <span class="price-tag rounded-full px-2.5 py-0.5 text-xs font-extrabold">2,25 €</span>
+                </li>
+                <li data-search="мекици български златисти мекици добавки с кашкавал 2,50 2.50" data-item-name="Мекица с кашкавал" data-item-price="2.50" class="menu-item-row rounded-xl border border-transparent px-3 py-1.5 flex items-center justify-between gap-2 cursor-pointer">
+                  <span class="text-xs sm:text-sm text-[#f5ebd6]">+ с кашкавал</span>
+                  <span class="price-tag rounded-full px-2.5 py-0.5 text-xs font-extrabold">2,50 €</span>
+                </li>
+                <li data-search="мекици български златисти мекици добавки шоколад 3,00 3.00" data-item-name="Мекица с шоколад" data-item-price="3.00" class="menu-item-row rounded-xl border border-transparent px-3 py-1.5 flex items-center justify-between gap-2 cursor-pointer">
+                  <span class="text-xs sm:text-sm text-[#f5ebd6]">+ Шоколад</span>
+                  <span class="price-tag rounded-full px-2.5 py-0.5 text-xs font-extrabold">3,00 €</span>
+                </li>
+                <li data-search="мекици български златисти мекици добавки шунка и кашкавал 3,40 3.40" data-item-name="Мекица с шунка и кашкавал" data-item-price="3.40" class="menu-item-row rounded-xl border border-transparent px-3 py-1.5 flex items-center justify-between gap-2 cursor-pointer">
+                  <span class="text-xs sm:text-sm text-[#f5ebd6]">+ Шунка и кашкавал</span>
+                  <span class="price-tag rounded-full px-2.5 py-0.5 text-xs font-extrabold">3,40 €</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. Козунаци -->
+        <article id="cat-kozunatsi" data-category="kozunatsi" class="menu-category-card gold-frame-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between">
+          <div>
+            <div class="category-photo-banner">
+              <img
+                src="https://images.unsplash.com/photo-1420624226293-19b680e38dd6?auto=format&fit=crop&w=800&q=80"
+                data-fallback="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80"
+                alt="Козунаци — малък, среден и голям козунак"
+                class="culinary-photo"
+              />
+              <div class="category-photo-scrim">
+                <div>
+                  <span class="text-[10px] uppercase tracking-[0.25em] text-[#e8c470] block">Категория 04</span>
+                  <h3 class="font-script text-4xl font-bold gold-gradient-text leading-none">Козунаци</h3>
+                </div>
+                <span class="text-[11px] font-semibold text-[#f5df9e] bg-[#090807]/80 border border-[#e8c470]/35 rounded-full px-2.5 py-0.5">
+                  Шоколад &amp; Мармалад
+                </span>
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <!-- Малък -->
+              <div class="rounded-xl border border-[#e8c470]/20 bg-[#0d0a08] p-3">
+                <div data-search="козунаци малък 2,45 2.45" data-item-name="Козунак малък" data-item-price="2.45" class="menu-item-row rounded-lg px-1.5 py-1 flex items-center justify-between gap-2 cursor-pointer">
+                  <span class="text-sm font-bold text-[#f5df9e]">Малък</span>
+                  <span class="price-tag rounded-full px-2.5 py-0.5 text-xs font-extrabold">2,45 €</span>
+                </div>
+                <div class="mt-1.5 pl-2 space-y-1 text-xs text-[#efe4cf]">
+                  <div data-search="козунаци малък шоколад 3,20 3.20" data-item-name="Козунак малък с шоколад" data-item-price="3.20" class="menu-item-row rounded-lg px-1.5 py-1 flex items-center justify-between cursor-pointer"><span>с шоколад</span><span class="font-bold text-[#f5df9e]">3,20 €</span></div>
+                  <div data-search="козунаци малък мармалад 3,00 3.00" data-item-name="Козунак малък с мармалад" data-item-price="3.00" class="menu-item-row rounded-lg px-1.5 py-1 flex items-center justify-between cursor-pointer"><span>с мармалад</span><span class="font-bold text-[#f5df9e]">3,00 €</span></div>
+                </div>
+              </div>
+
+              <!-- Среден -->
+              <div class="rounded-xl border border-[#e8c470]/20 bg-[#0d0a08] p-3">
+                <div data-search="козунаци среден 3,50 3.50" data-item-name="Козунак среден" data-item-price="3.50" class="menu-item-row rounded-lg px-1.5 py-1 flex items-center justify-between gap-2 cursor-pointer">
+                  <span class="text-sm font-bold text-[#f5df9e]">Среден</span>
+                  <span class="price-tag rounded-full px-2.5 py-0.5 text-xs font-extrabold">3,50 €</span>
+                </div>
+                <div class="mt-1.5 pl-2 space-y-1 text-xs text-[#efe4cf]">
+                  <div data-search="козунаци среден шоколад 4,20 4.20" data-item-name="Козунак среден с шоколад" data-item-price="4.20" class="menu-item-row rounded-lg px-1.5 py-1 flex items-center justify-between cursor-pointer"><span>с шоколад</span><span class="font-bold text-[#f5df9e]">4,20 €</span></div>
+                  <div data-search="козунаци среден мармалад 4,00 4.00" data-item-name="Козунак среден с мармалад" data-item-price="4.00" class="menu-item-row rounded-lg px-1.5 py-1 flex items-center justify-between cursor-pointer"><span>с мармалад</span><span class="font-bold text-[#f5df9e]">4,00 €</span></div>
+                </div>
+              </div>
+
+              <!-- Голям -->
+              <div class="rounded-xl border border-[#e8c470]/20 bg-[#0d0a08] p-3">
+                <div data-search="козунаци голям 7,00 7.00" data-item-name="Козунак голям" data-item-price="7.00" class="menu-item-row rounded-lg px-1.5 py-1 flex items-center justify-between gap-2 cursor-pointer">
+                  <span class="text-sm font-bold text-[#f5df9e]">Голям</span>
+                  <span class="price-tag rounded-full px-2.5 py-0.5 text-xs font-extrabold">7,00 €</span>
+                </div>
+                <div class="mt-1.5 pl-2 space-y-1 text-xs text-[#efe4cf]">
+                  <div data-search="козунаци голям шоколад 8,00 8.00" data-item-name="Козунак голям с шоколад" data-item-price="8.00" class="menu-item-row rounded-lg px-1.5 py-1 flex items-center justify-between cursor-pointer"><span>с шоколад</span><span class="font-bold text-[#f5df9e]">8,00 €</span></div>
+                  <div data-search="козунаци голям мармалад 7,50 7.50" data-item-name="Козунак голям с мармалад" data-item-price="7.50" class="menu-item-row rounded-lg px-1.5 py-1 flex items-center justify-between cursor-pointer"><span>с мармалад</span><span class="font-bold text-[#f5df9e]">7,50 €</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5. Сандвичи и Джобове -->
+        <article id="cat-sandvichi" data-category="sandvichi" class="menu-category-card gold-frame-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between">
+          <div>
+            <div class="category-photo-banner">
+              <div class="static-scene-pocket w-full h-full" aria-hidden="true">
+                <svg viewBox="0 0 640 220" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
+                  <defs>
+                    <linearGradient id="staticPocketBannerCrust" x1="0" y1="0" x2="0.2" y2="1">
+                      <stop offset="0%" stop-color="#f7ce74" />
+                      <stop offset="50%" stop-color="#cb8022" />
+                      <stop offset="88%" stop-color="#804009" />
+                      <stop offset="100%" stop-color="#421e04" />
+                    </linearGradient>
+                    <linearGradient id="staticPocketBannerInner" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#fff0bd" />
+                      <stop offset="100%" stop-color="#d99432" />
+                    </linearGradient>
+                    <linearGradient id="staticPocketBannerMeat" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#c9522a" />
+                      <stop offset="55%" stop-color="#8c2b12" />
+                      <stop offset="100%" stop-color="#4f1406" />
+                    </linearGradient>
+                    <linearGradient id="staticPocketBannerCheese" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#ffea99" />
+                      <stop offset="100%" stop-color="#e3a524" />
+                    </linearGradient>
+                  </defs>
+                  <ellipse cx="455" cy="180" rx="152" ry="18" fill="#050404" opacity="0.76" />
+                  <g transform="rotate(-3 455 132)">
+                    <g class="anim-pocket-food">
+                      <path d="M310 140 C310 100, 372 78, 455 78 C534 78, 582 102, 582 138 C582 164, 538 176, 450 176 C362 176, 310 164, 310 140 Z" fill="url(#staticPocketBannerCrust)" stroke="#4d2405" stroke-width="2.2" />
+                      <ellipse cx="358" cy="96" rx="10" ry="3.8" transform="rotate(-18 358 96)" fill="#5c2b07" opacity="0.6" />
+                      <ellipse cx="464" cy="84" rx="12" ry="3.8" transform="rotate(2 464 84)" fill="#5c2b07" opacity="0.6" />
+                      <path d="M330 134 C348 104, 402 92, 462 92 C522 92, 560 110, 568 134 C518 124, 384 124, 330 134 Z" fill="url(#staticPocketBannerInner)" />
+                      <path d="M346 130 C370 110, 416 104, 464 104 C512 104, 544 112, 557 130 C505 121, 396 121, 346 130 Z" fill="url(#staticPocketBannerCheese)" />
+                      <ellipse cx="384" cy="118" rx="31" ry="11.5" transform="rotate(-9 384 118)" fill="url(#staticPocketBannerMeat)" stroke="#3b0d04" stroke-width="1.5" />
+                      <ellipse cx="434" cy="114" rx="35" ry="12.5" transform="rotate(4 434 114)" fill="url(#staticPocketBannerMeat)" stroke="#3b0d04" stroke-width="1.5" />
+                      <ellipse cx="486" cy="116" rx="33" ry="11.5" transform="rotate(-5 486 116)" fill="url(#staticPocketBannerMeat)" stroke="#3b0d04" stroke-width="1.5" />
+                      <ellipse cx="530" cy="121" rx="25" ry="9.5" transform="rotate(9 530 121)" fill="url(#staticPocketBannerMeat)" stroke="#3b0d04" stroke-width="1.5" />
+                      <circle cx="404" cy="111" r="3" fill="#28a74e" />
+                      <circle cx="462" cy="112" r="2.8" fill="#28a74e" />
+                      <path d="M310 140 C350 123, 542 123, 582 138 C578 164, 530 176, 450 176 C370 176, 314 164, 310 140 Z" fill="url(#staticPocketBannerCrust)" stroke="#4d2405" stroke-width="2.2" />
+                    </g>
+                  </g>
+                  <path d="M415 74 Q409 60 418 48" fill="none" stroke="#fff3d1" stroke-width="2" stroke-linecap="round" class="anim-food-steam" />
+                  <path d="M485 74 Q479 60 488 48" fill="none" stroke="#fff3d1" stroke-width="2" stroke-linecap="round" class="anim-food-steam-delay" />
+                </svg>
+              </div>
+              <div class="category-photo-scrim">
+                <div>
+                  <span class="text-[10px] uppercase tracking-[0.25em] text-[#e8c470] block">Категория 05</span>
+                  <h3 class="font-script text-4xl font-bold gold-gradient-text leading-none">Сандвичи и Джобове</h3>
+                </div>
+                <span class="text-[11px] font-semibold text-[#f5df9e] bg-[#090807]/80 border border-[#e8c470]/35 rounded-full px-2.5 py-0.5">
+                  Джобове
+                </span>
+              </div>
+            </div>
+
+            <ul class="space-y-2.5">
+              <li data-search="сандвичи и джобове джоб голям 3,00 3.00" data-item-name="Джоб голям" data-item-price="3.00" class="menu-item-row rounded-xl border border-transparent px-3 py-2 flex items-center justify-between gap-2 cursor-pointer">
+                <span class="text-sm font-bold text-[#f5df9e]">Джоб голям</span>
+                <span class="price-tag rounded-full px-3 py-0.5 text-xs sm:text-sm font-extrabold">3,00 €</span>
+              </li>
+              <li data-search="сандвичи и джобове с шунка 3,50 3.50" data-item-name="Джоб с шунка" data-item-price="3.50" class="menu-item-row rounded-xl border border-transparent px-3 py-2 flex items-center justify-between gap-2 cursor-pointer">
+                <span class="text-sm font-semibold text-[#fcf6ea]">с шунка</span>
+                <span class="price-tag rounded-full px-3 py-0.5 text-xs sm:text-sm font-extrabold">3,50 €</span>
+              </li>
+              <li data-search="сандвичи и джобове с луканка 3,80 3.80" data-item-name="Джоб с луканка" data-item-price="3.80" class="menu-item-row rounded-xl border border-transparent px-3 py-2 flex items-center justify-between gap-2 cursor-pointer">
+                <span class="text-sm font-semibold text-[#fcf6ea]">с луканка</span>
+                <span class="price-tag rounded-full px-3 py-0.5 text-xs sm:text-sm font-extrabold">3,80 €</span>
+              </li>
+              <li data-search="сандвичи и джобове с чоризо 3,75 3.75" data-item-name="Джоб с чоризо" data-item-price="3.75" class="menu-item-row rounded-xl border border-transparent px-3 py-2 flex items-center justify-between gap-2 cursor-pointer">
+                <span class="text-sm font-semibold text-[#fcf6ea]">с чоризо</span>
+                <span class="price-tag rounded-full px-3 py-0.5 text-xs sm:text-sm font-extrabold">3,75 €</span>
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- 6. Хотдог и Други -->
+        <article id="cat-hotdog" data-category="hotdog" class="menu-category-card gold-frame-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between">
+          <div>
+            <div class="category-photo-banner">
+              <div class="static-scene-hotdog w-full h-full" aria-hidden="true">
+                <svg viewBox="0 0 640 220" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
+                  <defs>
+                    <linearGradient id="staticBunBannerGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#f8d07c" />
+                      <stop offset="48%" stop-color="#cf8426" />
+                      <stop offset="88%" stop-color="#85450c" />
+                      <stop offset="100%" stop-color="#472105" />
+                    </linearGradient>
+                    <linearGradient id="staticSausageBannerGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#ef7454" />
+                      <stop offset="45%" stop-color="#bf3b22" />
+                      <stop offset="85%" stop-color="#7d1c0d" />
+                      <stop offset="100%" stop-color="#470c04" />
+                    </linearGradient>
+                  </defs>
+                  <ellipse cx="455" cy="176" rx="148" ry="18" fill="#050403" opacity="0.74" />
+                  <g transform="rotate(-10 455 124)">
+                    <g class="anim-hotdog-food">
+                      <rect x="314" y="121" width="278" height="40" rx="20" fill="url(#staticBunBannerGrad)" stroke="#4d2405" stroke-width="2.2" />
+                      <rect x="300" y="99" width="304" height="32" rx="16" fill="url(#staticSausageBannerGrad)" stroke="#450c04" stroke-width="2.2" />
+                      <line x1="318" y1="106" x2="584" y2="106" stroke="#ff9d82" stroke-width="2" stroke-linecap="round" opacity="0.45" />
+                      <path d="M352 102 L360 128 M408 102 L416 128 M464 102 L472 128 M520 102 L528 128 M564 102 L571 128" stroke="#3b0903" stroke-width="2.8" stroke-linecap="round" opacity="0.6" />
+                      <path d="M314 108 C314 80, 350 73, 453 73 C556 73, 592 80, 592 108 C548 100, 358 100, 314 108 Z" fill="url(#staticBunBannerGrad)" stroke="#4d2405" stroke-width="2.2" />
+                      <ellipse cx="368" cy="87" rx="4.2" ry="2" transform="rotate(-14 368 87)" fill="#fff4d4" />
+                      <ellipse cx="404" cy="82" rx="4.2" ry="2" transform="rotate(10 404 82)" fill="#fff4d4" />
+                      <ellipse cx="444" cy="85" rx="4.2" ry="2" transform="rotate(-8 444 85)" fill="#fff4d4" />
+                      <ellipse cx="484" cy="81" rx="4.2" ry="2" transform="rotate(12 484 81)" fill="#fff4d4" />
+                      <ellipse cx="522" cy="84" rx="4.2" ry="2" transform="rotate(-12 522 84)" fill="#fff4d4" />
+                      <ellipse cx="556" cy="89" rx="4.2" ry="2" transform="rotate(10 556 89)" fill="#fff4d4" />
+                      <g class="anim-hotdog-drizzle">
+                        <path d="M322 112 Q348 100 374 112 T426 112 T478 112 T530 112 T582 112" fill="none" stroke="#f7cb25" stroke-width="6" stroke-linecap="round" />
+                        <path d="M328 120 Q354 131 380 120 T432 120 T484 120 T536 120 T576 120" fill="none" stroke="#de262c" stroke-width="5.4" stroke-linecap="round" />
+                      </g>
+                    </g>
+                  </g>
+                  <path d="M405 70 Q399 56 408 44" fill="none" stroke="#fff3d1" stroke-width="2" stroke-linecap="round" class="anim-food-steam" />
+                  <path d="M475 66 Q469 52 478 40" fill="none" stroke="#fff3d1" stroke-width="2" stroke-linecap="round" class="anim-food-steam-delay" />
+                </svg>
+              </div>
+              <div class="category-photo-scrim">
+                <div>
+                  <span class="text-[10px] uppercase tracking-[0.25em] text-[#e8c470] block">Категория 06</span>
+                  <h3 class="font-script text-4xl font-bold gold-gradient-text leading-none">Хотдог и Други</h3>
+                </div>
+                <span class="text-[11px] font-semibold text-[#f5df9e] bg-[#090807]/80 border border-[#e8c470]/35 rounded-full px-2.5 py-0.5">
+                  Бързи изкушения
+                </span>
+              </div>
+            </div>
+
+            <ul class="space-y-2.5">
+              <li data-search="хотдог и други хотдог 2,20 2.20" data-item-name="Хотдог" data-item-price="2.20" class="menu-item-row rounded-xl border border-transparent px-3 py-2 flex items-center justify-between gap-2 cursor-pointer">
+                <span class="text-sm font-semibold text-[#fcf6ea]">Хотдог</span>
+                <span class="price-tag rounded-full px-3 py-0.5 text-xs sm:text-sm font-extrabold">2,20 €</span>
+              </li>
+              <li data-search="хотдог и други френски картофи 2,50 2.50" data-item-name="Френски картофи" data-item-price="2.50" class="menu-item-row rounded-xl border border-transparent px-3 py-2 flex items-center justify-between gap-2 cursor-pointer">
+                <span class="text-sm font-semibold text-[#fcf6ea]">Френски картофи</span>
+                <span class="price-tag rounded-full px-3 py-0.5 text-xs sm:text-sm font-extrabold">2,50 €</span>
+              </li>
+            </ul>
+          </div>
+        </article>
+
+      </div>
+
+      <div id="menuEmptyState" class="hidden gold-frame-card rounded-2xl p-6 text-center mt-5 text-sm font-semibold text-[#f5df9e]">
+        Няма намерени позиции по зададения филтър или търсене.
+      </div>
+    </section>
+
+    <div class="gold-hairline my-9" aria-hidden="true"></div>
+
+    <!-- Dedicated "История и традиции" Section -->
+    <section id="history-traditions" aria-label="История и традиции на Da Fratelli" class="mt-10 gold-frame-card rounded-3xl p-6 sm:p-9">
+      <div class="text-center max-w-3xl mx-auto">
+        <span class="text-xs uppercase tracking-[0.3em] text-[#e8c470] font-bold">Нашите корени и занаят</span>
+        <h2 class="font-script text-5xl sm:text-6xl font-bold gold-gradient-text mt-1">
+          История и традиции
+        </h2>
+        <div class="tricolor-bar w-52 mx-auto my-3" aria-hidden="true"></div>
+        <p class="text-sm sm:text-base text-[#efe4cf] leading-relaxed">
+          Името <strong class="text-[#f5df9e]">Da Fratelli</strong> („При братята“) символизира близост, доверие и онази истинска топлота край общата маса, която събира семейството и приятелите. В сърцето на <strong class="text-[#f5df9e]">Козлодуй</strong>, на <strong class="text-[#f5df9e]">ул. Освободител 71</strong>, съчетаваме вдъхновението от италианската пекарна и пица култура с обичаните български традиции на сутрешната закуска.
+        </p>
+        <p class="text-sm sm:text-base text-[#f5ebd6]/90 mt-3 leading-relaxed">
+          За нас всяка поръчка започва много преди да стигне до витрината — с търпение, чисто уважение към занаята и любов към истинския вкус, който превръща обикновения ден в малък празник за нашите гости в Козлодуй.
+        </p>
+      </div>
+
+      <!-- Story Highlights: Любов към тестото, Сутрините в Козлодуй, Всяка хапка с характер -->
+      <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="rounded-2xl border border-[#e8c470]/35 bg-[#120e0a] p-4">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <h3 class="font-script text-3xl font-bold text-[#f5df9e]">Любов към тестото</h3>
+            <span class="text-lg" aria-hidden="true">💛</span>
+          </div>
+          <p class="text-xs sm:text-sm text-[#efe4cf] leading-relaxed">
+            Всяка мекица, козунак, пица или джоб носят грижата на ръцете, които знаят кога тестото е живо, пухкаво и готово да зарадва — без бързане и без компромиси.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-[#e8c470]/35 bg-[#120e0a] p-4">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <h3 class="font-script text-3xl font-bold text-[#f5df9e]">Сутрините в Козлодуй</h3>
+            <span class="text-lg" aria-hidden="true">☀️</span>
+          </div>
+          <p class="text-xs sm:text-sm text-[#efe4cf] leading-relaxed">
+            Първите аромати на топла закуска и прясно изпечено тесто посрещат съседи на път за работа, ученици и приятели, търсещи уютна спирка и топла усмивка край Дунав.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-[#e8c470]/35 bg-[#120e0a] p-4">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <h3 class="font-script text-3xl font-bold text-[#f5df9e]">Всяка хапка с характер</h3>
+            <span class="text-lg" aria-hidden="true">✨</span>
+          </div>
+          <p class="text-xs sm:text-sm text-[#efe4cf] leading-relaxed">
+            От златистата българска мекица със сирене, кашкавал, шунка или шоколад до сочния джоб, хрупкавия хотдог и горещото парче пица — всяка хапка пази лична история.
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-7 grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="rounded-2xl border border-[#e8c470]/30 bg-[#0d0a08] p-5">
+          <div class="text-2xl mb-2" aria-hidden="true">🌅</div>
+          <h3 class="font-script text-3xl font-bold text-[#f5df9e]">Сутрешна пекарна традиция</h3>
+          <p class="text-xs sm:text-sm text-[#cbbd9f] mt-1.5 leading-relaxed">
+            Всеки ден започва с ароматно тесто и грижа към детайла — от пухкави закуски като кренвиршка, саламка, каймерка и сиренка до автентични български златисти мекици и плетени козунаци с шоколад и мармалад.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-[#e8c470]/30 bg-[#0d0a08] p-5">
+          <div class="text-2xl mb-2" aria-hidden="true">🍕</div>
+          <h3 class="font-script text-3xl font-bold text-[#f5df9e]">Италиански дух и български вкус</h3>
+          <p class="text-xs sm:text-sm text-[#cbbd9f] mt-1.5 leading-relaxed">
+            Нашите пици, пица парчета, хрупкави джобове с шунка, луканка или чоризо и класически хотдог обединяват щедри плънки и свежи продукти — за да може всеки гост да открие своя любим вкус.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-[#e8c470]/30 bg-[#0d0a08] p-5">
+          <div class="text-2xl mb-2" aria-hidden="true">💛</div>
+          <h3 class="font-script text-3xl font-bold text-[#f5df9e]">Гостоприемство в Козлодуй</h3>
+          <p class="text-xs sm:text-sm text-[#cbbd9f] mt-1.5 leading-relaxed">
+            Под мотото <em>„Вкус, който обединява!“</em> и <em>„Топли закуски направени с любов“</em> посрещаме всеки ден съседи, семейства и пътуващи с уважение, щедрост и искрена усмивка.
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-7 rounded-2xl border border-[#e8c470]/25 bg-[#090807] p-5 sm:p-6">
+        <h3 class="text-xs font-extrabold uppercase tracking-[0.22em] text-[#f5df9e] mb-4">
+          Пътят на Да Фратели
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs sm:text-sm">
+          <div class="border-l-2 border-[#167c3b] pl-3.5">
+            <span class="font-extrabold text-[#f5df9e] block">I. Идеята за общата маса</span>
+            <p class="text-[#cbbd9f] mt-1">Създадена с мисъл за топлата домашна атмосфера и уважението към занаята на хлебаря и готвача.</p>
+          </div>
+          <div class="border-l-2 border-[#e8c470] pl-3.5">
+            <span class="font-extrabold text-[#f5df9e] block">II. Прясно тесто всеки ден</span>
+            <p class="text-[#cbbd9f] mt-1">Постоянство в рецептите за български златисти мекици, козунаци, закуски, пици и засищащи джобове за всяко време на деня.</p>
+          </div>
+          <div class="border-l-2 border-[#c8232c] pl-3.5">
+            <span class="font-extrabold text-[#f5df9e] block">III. Любимо място в Козлодуй</span>
+            <p class="text-[#cbbd9f] mt-1">Място, където добрата храна събира хората и прави всеки ден по-вкусен и споделен.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Banner & Footer -->
+    <footer id="footer-socials" class="mt-8 rounded-3xl border border-[#e8c470]/40 bg-[#12100d] px-5 py-6 sm:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-5">
+        <div class="flex flex-col sm:flex-row items-center gap-3 sm:gap-5 text-center sm:text-left">
+          <div>
+            <span class="font-script text-4xl sm:text-5xl font-bold gold-gradient-text leading-none block">DA FRATELLI</span>
+            <div class="tricolor-bar w-36 mx-auto sm:mx-0 mt-1.5" aria-hidden="true"></div>
+          </div>
+          <p class="font-script text-2xl sm:text-3xl text-[#f5df9e]">
+            Добрата храна прави живота по-вкусен!
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <a href="tel:0892961335" class="text-xs sm:text-sm font-bold text-[#f5df9e]">
+            📞 0892961335
+          </a>
+          <span class="text-[#cbbd9f]/40">•</span>
+          <a href="https://www.facebook.com/share/1iezvn3ruM/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="rounded-full bg-[#1877F2]/20 border border-[#1877F2]/60 px-3 py-1 text-xs font-semibold text-[#dbeafe]">
+            Facebook
+          </a>
+          <a href="https://www.instagram.com/da_fratelli?bqrl=cWx1eTZjc3pmaTR4" target="_blank" rel="noopener noreferrer" class="rounded-full bg-[#ee2a7b]/20 border border-[#ee2a7b]/60 px-3 py-1 text-xs font-semibold text-[#fce7f3]">
+            Instagram
+          </a>
+          <a href="https://www.google.com/maps/search/?api=1&query=%D1%83%D0%BB.+%D0%9E%D1%81%D0%B2%D0%BE%D0%B1%D0%BE%D0%B4%D0%B8%D1%82%D0%B5%D0%BB+71%2C+%D0%9A%D0%BE%D0%B7%D0%BB%D0%BE%D0%B4%D1%83%D0%B9" target="_blank" rel="noopener noreferrer" aria-label="Местоположение на Da Fratelli — ул. Освободител 71, Козлодуй" title="Местоположение: ул. Освободител 71, Козлодуй" class="w-8 h-8 rounded-full bg-[#18130e] border border-[#e8c470]/60 text-[#f5df9e] text-sm flex items-center justify-center">
+            📍
+          </a>
+          <span class="text-[#cbbd9f]/40">•</span>
+          <span class="text-xs text-[#cbbd9f]">ул. Освободител 71, Козлодуй</span>
+          <button type="button" id="copyAddressBtn" class="rounded-full border border-[#e8c470]/35 px-2.5 py-0.5 text-[11px] font-semibold text-[#f5df9e] hover:bg-[#e8c470]/15 cursor-pointer">
+            Копирай адрес
+          </button>
+          <a href="#top" aria-label="Върни се в началото" class="ml-2 w-10 h-10 rounded-full gold-pill-btn flex items-center justify-center font-extrabold text-base">
+            ↑
+          </a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const filterButtons = document.querySelectorAll('.filter-chip');
+      const categoryCards = document.querySelectorAll('.menu-category-card');
+      const searchInput = document.getElementById('menuSearch');
+      const emptyState = document.getElementById('menuEmptyState');
+      const navLinks = document.querySelectorAll('.nav-link');
+      const selectableRows = document.querySelectorAll('[data-item-name][data-item-price]');
+
+      const estimatorCountBadge = document.getElementById('estimatorCountBadge');
+      const estimatorSummaryText = document.getElementById('estimatorSummaryText');
+      const copyEstimateBtn = document.getElementById('copyEstimateBtn');
+      const clearEstimateBtn = document.getElementById('clearEstimateBtn');
+      const copyPhoneQuickBtn = document.getElementById('copyPhoneQuickBtn');
+      const copyAddressBtn = document.getElementById('copyAddressBtn');
+      const feedbackBanner = document.getElementById('feedbackBanner');
+      const feedbackBannerText = document.getElementById('feedbackBannerText');
+      const closeFeedbackBtn = document.getElementById('closeFeedbackBtn');
+
+      let activeCategory = 'all';
+      const selectedItems = [];
+      let feedbackTimeout = null;
+
+      // Format EUR numbers in Bulgarian comma format
+      function formatEur(amount) {
+        return Number(amount || 0).toFixed(2).replace('.', ',') + ' €';
+      }
+
+      // Show a non-blocking banner instead of alert()
+      function showBanner(message) {
+        if (!feedbackBanner || !feedbackBannerText) return;
+        feedbackBannerText.textContent = message;
+        feedbackBanner.classList.remove('hidden');
+        if (feedbackTimeout) {
+          window.clearTimeout(feedbackTimeout);
+        }
+        feedbackTimeout = window.setTimeout(() => {
+          feedbackBanner.classList.add('hidden');
+        }, 3600);
+      }
+
+      // Copy helper using execCommand fallback for Google Sites / iframe sandboxes
+      function copyToClipboard(text, successMessage) {
+        try {
+          const tempArea = document.createElement('textarea');
+          tempArea.value = text;
+          tempArea.setAttribute('readonly', '');
+          tempArea.style.position = 'fixed';
+          tempArea.style.opacity = '0';
+          document.body.appendChild(tempArea);
+          tempArea.select();
+          document.execCommand('copy');
+          document.body.removeChild(tempArea);
+          showBanner(successMessage);
+        } catch (err) {
+          showBanner('Неуспешно копиране: ' + text);
+        }
+      }
+
+      // Refresh order estimator summary and count badge
+      function renderEstimator() {
+        const total = selectedItems.reduce((sum, entry) => sum + entry.price, 0);
+        const count = selectedItems.length;
+
+        if (estimatorCountBadge) {
+          estimatorCountBadge.textContent = count + ' избрани • ' + formatEur(total);
+        }
+
+        if (estimatorSummaryText) {
+          if (count === 0) {
+            estimatorSummaryText.textContent = 'Кликнете върху позиции от менюто, за да изчислите ориентировъчна сума в евро и да я копирате преди обаждане на 0892961335.';
+          } else {
+            const namesPreview = selectedItems.map((entry) => entry.name + ' (' + formatEur(entry.price) + ')').join(', ');
+            estimatorSummaryText.textContent = 'Избрано: ' + namesPreview + ' — Общо: ' + formatEur(total);
+          }
+        }
+      }
+
+      // Allow clicking menu items to add/remove from the EUR estimator
+      selectableRows.forEach((row) => {
+        row.addEventListener('click', () => {
+          const name = row.dataset.itemName || '';
+          const price = parseFloat(row.dataset.itemPrice || '0');
+          if (!name || Number.isNaN(price)) return;
+
+          const existingIdx = selectedItems.findIndex((item) => item.name === name);
+          if (existingIdx >= 0) {
+            selectedItems.splice(existingIdx, 1);
+            row.classList.remove('selected-estimate');
+            showBanner('Премахнато: ' + name);
+          } else {
+            selectedItems.push({ name, price });
+            row.classList.add('selected-estimate');
+            showBanner('Добавено към калкулатора: ' + name + ' (' + formatEur(price) + ')');
+          }
+          renderEstimator();
+        });
+      });
+
+      if (copyEstimateBtn) {
+        copyEstimateBtn.addEventListener('click', () => {
+          if (selectedItems.length === 0) {
+            showBanner('Първо изберете поне една позиция от менюто.');
+            return;
+          }
+          const total = selectedItems.reduce((sum, entry) => sum + entry.price, 0);
+          const summary = 'Da Fratelli (Козлодуй, ул. Освободител 71) — ' +
+            selectedItems.map((entry) => entry.name + ' ' + formatEur(entry.price)).join(', ') +
+            ' | Общо: ' + formatEur(total) + ' | Тел: 0892961335';
+          copyToClipboard(summary, 'Изборът и общата сума са копирани за поръчка на 0892961335.');
+        });
+      }
+
+      if (clearEstimateBtn) {
+        clearEstimateBtn.addEventListener('click', () => {
+          selectedItems.length = 0;
+          selectableRows.forEach((row) => row.classList.remove('selected-estimate'));
+          renderEstimator();
+          showBanner('Калкулаторът за поръчка е изчистен.');
+        });
+      }
+
+      if (copyPhoneQuickBtn) {
+        copyPhoneQuickBtn.addEventListener('click', () => {
+          copyToClipboard('0892961335', 'Телефон 0892961335 е копиран.');
+        });
+      }
+
+      if (copyAddressBtn) {
+        copyAddressBtn.addEventListener('click', () => {
+          copyToClipboard('ул. Освободител 71, Козлодуй', 'Адресът „ул. Освободител 71, Козлодуй“ е копиран.');
+        });
+      }
+
+      if (closeFeedbackBtn && feedbackBanner) {
+        closeFeedbackBtn.addEventListener('click', () => {
+          feedbackBanner.classList.add('hidden');
+        });
+      }
+
+      // Filter menu cards and individual rows by category chip and search input
+      function filterMenu() {
+        const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        let visibleCards = 0;
+
+        categoryCards.forEach((card) => {
+          const cardCat = card.dataset.category || '';
+          const categoryMatch = activeCategory === 'all' || cardCat === activeCategory;
+          const items = card.querySelectorAll('.menu-item-row');
+          let matchedItems = 0;
+
+          items.forEach((item) => {
+            const haystack = ((item.dataset.search || '') + ' ' + (item.textContent || '')).toLowerCase();
+            const isMatch = query.length === 0 || haystack.includes(query);
+            item.classList.toggle('hidden', !isMatch);
+            if (isMatch) matchedItems += 1;
+          });
+
+          const showCard = categoryMatch && matchedItems > 0;
+          card.classList.toggle('hidden', !showCard);
+          if (showCard) visibleCards += 1;
+        });
+
+        if (emptyState) {
+          emptyState.classList.toggle('hidden', visibleCards > 0);
+        }
+      }
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.dataset.filter || 'all';
+          filterButtons.forEach((b) => b.classList.toggle('active', b === btn));
+          filterMenu();
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', filterMenu);
+      }
+
+      navLinks.forEach((link) => {
+        link.addEventListener('click', () => {
+          navLinks.forEach((l) => l.classList.remove('nav-active-tab'));
+          link.classList.add('nav-active-tab');
+        });
+      });
+
+      // Fallback handler for external images when embedded in iframes
+      const culinaryImages = document.querySelectorAll('img.culinary-photo');
+      culinaryImages.forEach((img) => {
+        img.addEventListener('error', function handleImageError() {
+          const fallbackUrl = img.dataset.fallback;
+          if (fallbackUrl && img.src !== fallbackUrl) {
+            img.src = fallbackUrl;
+            img.dataset.fallback = '';
+            return;
+          }
+          const parent = img.parentElement;
+          if (parent && !parent.querySelector('.photo-fallback-surface')) {
+            img.style.display = 'none';
+            const surface = document.createElement('div');
+            surface.className = 'photo-fallback-surface absolute inset-0 bg-[#12100d]';
+            parent.prepend(surface);
+          }
+        });
+      });
+
+      renderEstimator();
+      filterMenu();
+    })();
+  </script>
+</body>
+</html>
