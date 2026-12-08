@@ -6,18 +6,18 @@
   <title>DA FRATELLI — Forno &amp; Tradizione | Козлодуй</title>
   <style>
     :root {
-      --bg: #0b0908;
-      --bg-2: #120f0d;
-      --card: #191512;
-      --card-hi: #241e19;
-      --gold: #f5b82e;
-      --gold-hi: #ffe08a;
+      --bg: #080605;
+      --bg-2: #120e0b;
+      --card: #191411;
+      --gold: #f4b62b;
+      --gold-hi: #ffe699;
+      --gold-deep: #965e05;
       --ember: #e04724;
       --green: #247a3d;
-      --green-hi: #2fa351;
+      --green-hi: #32b359;
       --cream: #fcf6eb;
-      --muted: #c2b6a3;
-      --line: rgba(245, 184, 46, 0.22);
+      --muted: #c6b8a5;
+      --line: rgba(244, 182, 43, 0.28);
       --line-soft: rgba(252, 246, 235, 0.11);
     }
 
@@ -27,18 +27,17 @@
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background:
-        radial-gradient(circle at 82% 8%, rgba(224, 71, 36, 0.16), transparent 40%),
-        radial-gradient(circle at 14% 28%, rgba(245, 184, 46, 0.12), transparent 44%),
-        radial-gradient(circle at 50% 80%, rgba(36, 122, 61, 0.10), transparent 50%),
+        radial-gradient(circle at 80% 7%, rgba(224, 71, 36, 0.24), transparent 44%),
+        radial-gradient(circle at 14% 26%, rgba(244, 182, 43, 0.18), transparent 46%),
+        radial-gradient(circle at 50% 84%, rgba(36, 122, 61, 0.14), transparent 52%),
         var(--bg);
       color: var(--cream);
       line-height: 1.58;
       overflow-x: hidden;
+      padding-bottom: 76px;
     }
 
-    .serif {
-      font-family: Georgia, "Times New Roman", serif;
-    }
+    .serif { font-family: Georgia, "Times New Roman", serif; }
 
     .display {
       font-family: "Trebuchet MS", Georgia, sans-serif;
@@ -49,28 +48,71 @@
 
     a { color: inherit; text-decoration: none; }
 
-    /* Animations */
+    /* Ultra-High RPM Animations Across Whole Page & Every Product */
     @keyframes floatSlow {
       0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-7px) rotate(0.7deg); }
+      50% { transform: translateY(-9px) rotate(0.9deg); }
+    }
+
+    @keyframes productBreathe {
+      0%, 100% { transform: translateY(0px) rotate(-1.2deg) scale(1); }
+      50% { transform: translateY(-6px) rotate(1.4deg) scale(1.035); }
+    }
+
+    @keyframes shadowBreathe {
+      0%, 100% { transform: scale(1); opacity: 0.65; }
+      50% { transform: scale(0.89); opacity: 0.42; }
+    }
+
+    @keyframes haloPulse {
+      0%, 100% { opacity: 0.45; transform: scale(0.94); }
+      50% { opacity: 0.9; transform: scale(1.08); }
+    }
+
+    @keyframes miniSteam {
+      0% { opacity: 0; transform: translateY(6px) translateX(0); }
+      35% { opacity: 0.85; }
+      100% { opacity: 0; transform: translateY(-20px) translateX(5px); }
+    }
+
+    @keyframes pricePulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(244, 182, 43, 0.3); }
+      50% { transform: scale(1.045); box-shadow: 0 0 18px 3px rgba(244, 182, 43, 0.28); }
     }
 
     @keyframes flameFlicker {
-      0%, 100% { transform: scaleY(1) scaleX(1); opacity: 0.92; }
-      35% { transform: scaleY(1.12) scaleX(0.94); opacity: 1; }
-      70% { transform: scaleY(0.92) scaleX(1.06); opacity: 0.85; }
+      0%, 100% { transform: scaleY(1) scaleX(1); opacity: 0.95; }
+      28% { transform: scaleY(1.22) scaleX(0.9); opacity: 1; }
+      65% { transform: scaleY(0.88) scaleX(1.09); opacity: 0.85; }
     }
 
     @keyframes sparkUp {
-      0% { transform: translateY(0) scale(1); opacity: 0; }
-      30% { opacity: 1; }
-      100% { transform: translateY(-65px) scale(0.3); opacity: 0; }
+      0% { transform: translateY(0) translateX(0) scale(1); opacity: 0; }
+      25% { opacity: 1; }
+      100% { transform: translateY(-88px) translateX(14px) scale(0.15); opacity: 0; }
+    }
+
+    @keyframes crumbFloat {
+      0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+      20% { opacity: 0.95; }
+      80% { opacity: 0.95; }
+      100% { transform: translateY(-60px) translateX(-10px) rotate(180deg); opacity: 0; }
     }
 
     @keyframes steamRise {
-      0% { opacity: 0; transform: translateY(8px); }
-      45% { opacity: 0.85; }
-      100% { opacity: 0; transform: translateY(-20px); }
+      0% { opacity: 0; transform: translateY(10px) scaleX(0.95); }
+      40% { opacity: 0.95; }
+      100% { opacity: 0; transform: translateY(-30px) scaleX(1.16); }
+    }
+
+    @keyframes glazeSweep {
+      0% { transform: translateX(-160%) skewX(-20deg); }
+      45%, 100% { transform: translateX(260%) skewX(-20deg); }
+    }
+
+    @keyframes ovenPulse {
+      0%, 100% { opacity: 0.78; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.06); }
     }
 
     @keyframes marquee {
@@ -79,30 +121,55 @@
     }
 
     @keyframes pulseRing {
-      0% { box-shadow: 0 0 0 0 rgba(36, 122, 61, 0.65); }
-      70% { box-shadow: 0 0 0 14px rgba(36, 122, 61, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(36, 122, 61, 0); }
+      0% { box-shadow: 0 0 0 0 rgba(50, 179, 89, 0.75); }
+      70% { box-shadow: 0 0 0 18px rgba(50, 179, 89, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(50, 179, 89, 0); }
     }
 
-    .anim-float { animation: floatSlow 4.6s ease-in-out infinite; transform-origin: center; }
-    .anim-flame { animation: flameFlicker 1.5s ease-in-out infinite; transform-origin: bottom center; }
-    .anim-flame-2 { animation: flameFlicker 1.9s ease-in-out 0.4s infinite; transform-origin: bottom center; }
-    .spark-1 { animation: sparkUp 2.6s ease-out infinite; }
-    .spark-2 { animation: sparkUp 3.1s ease-out 0.9s infinite; }
-    .spark-3 { animation: sparkUp 2.8s ease-out 1.7s infinite; }
-    .steam-1 { animation: steamRise 3s ease-in-out infinite; }
-    .steam-2 { animation: steamRise 3s ease-in-out 1.1s infinite; }
-    .steam-3 { animation: steamRise 3s ease-in-out 2s infinite; }
+    @keyframes badgeTwinkle {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.06) rotate(-1.5deg); }
+    }
+
+    .anim-float { animation: floatSlow 4.2s ease-in-out infinite; transform-origin: center; }
+    .prod-motion { animation: productBreathe 3.2s ease-in-out infinite; transform-origin: 120px 66px; }
+    .prod-motion-alt { animation: productBreathe 3.7s ease-in-out 0.75s infinite; transform-origin: 120px 66px; }
+    .prod-shadow { animation: shadowBreathe 3.2s ease-in-out infinite; transform-origin: 120px 84px; }
+    .prod-halo { animation: haloPulse 2.8s ease-in-out infinite; transform-origin: 120px 62px; }
+    .mini-steam-a { animation: miniSteam 2.2s ease-in-out infinite; }
+    .mini-steam-b { animation: miniSteam 2.6s ease-in-out 0.85s infinite; }
+    .anim-flame { animation: flameFlicker 1.25s ease-in-out infinite; transform-origin: bottom center; }
+    .anim-flame-2 { animation: flameFlicker 1.6s ease-in-out 0.25s infinite; transform-origin: bottom center; }
+    .anim-glow { animation: ovenPulse 2.2s ease-in-out infinite; transform-origin: center; }
+    .spark-1 { animation: sparkUp 2.1s ease-out infinite; }
+    .spark-2 { animation: sparkUp 2.6s ease-out 0.65s infinite; }
+    .spark-3 { animation: sparkUp 2.3s ease-out 1.35s infinite; }
+    .crumb-1 { animation: crumbFloat 3.4s ease-in-out infinite; transform-origin: center; }
+    .crumb-2 { animation: crumbFloat 4.0s ease-in-out 1.1s infinite; transform-origin: center; }
+    .crumb-3 { animation: crumbFloat 3.7s ease-in-out 1.95s infinite; transform-origin: center; }
+    .steam-1 { animation: steamRise 2.6s ease-in-out infinite; }
+    .steam-2 { animation: steamRise 3.0s ease-in-out 0.9s infinite; }
+    .steam-3 { animation: steamRise 2.5s ease-in-out 1.7s infinite; }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.in {
+      opacity: 1;
+      transform: translateY(0);
+    }
 
     /* Top Header */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(11, 9, 8, 0.88);
+      background: rgba(8, 6, 5, 0.92);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--line-soft);
-      padding: 12px 20px;
+      padding: 10px 16px;
     }
 
     .topbar-inner {
@@ -112,13 +179,13 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 10px 14px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 11px;
     }
 
     .tricolore {
@@ -129,13 +196,14 @@
       border-radius: 4px;
       overflow: hidden;
       border: 1px solid rgba(255,255,255,0.22);
+      animation: floatSlow 3.6s ease-in-out infinite;
     }
     .tricolore i:nth-child(1) { flex: 1; background: #247a3d; }
     .tricolore i:nth-child(2) { flex: 1; background: #ffffff; }
     .tricolore i:nth-child(3) { flex: 1; background: #cf2e21; }
 
     .brand-name {
-      font-size: 1.55rem;
+      font-size: 1.5rem;
       line-height: 1;
       color: var(--cream);
     }
@@ -146,8 +214,8 @@
 
     .brand-sub {
       display: block;
-      font-size: 0.68rem;
-      letter-spacing: 2px;
+      font-size: 0.66rem;
+      letter-spacing: 1.8px;
       text-transform: uppercase;
       color: var(--muted);
       margin-top: 3px;
@@ -162,7 +230,10 @@
     .nav a {
       font-size: 0.84rem;
       font-weight: 700;
-      padding: 7px 14px;
+      padding: 8px 13px;
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
       border-radius: 999px;
       color: var(--cream);
       border: 1px solid transparent;
@@ -170,42 +241,57 @@
     }
 
     .nav a:hover, .nav a.active {
-      background: rgba(245, 184, 46, 0.14);
+      background: rgba(244, 182, 43, 0.14);
       border-color: var(--gold);
       color: var(--gold-hi);
+      transform: translateY(-1px);
     }
 
     .btn-call {
       background: linear-gradient(135deg, var(--green-hi), var(--green));
       color: #ffffff;
       font-weight: 900;
-      font-size: 0.88rem;
-      padding: 10px 18px;
+      font-size: 0.86rem;
+      padding: 10px 16px;
+      min-height: 40px;
       border-radius: 999px;
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      box-shadow: 0 8px 24px rgba(36, 122, 61, 0.36);
+      box-shadow: 0 8px 24px rgba(36, 122, 61, 0.38);
       transition: transform 0.18s ease, filter 0.18s ease;
     }
 
-    .btn-call:hover { transform: translateY(-2px); filter: brightness(1.07); }
+    .btn-call:hover { transform: translateY(-2px) scale(1.02); filter: brightness(1.08); }
 
     .btn-gold {
+      position: relative;
+      overflow: hidden;
       background: linear-gradient(135deg, var(--gold-hi), var(--gold));
       color: #14100c;
       font-weight: 900;
       font-size: 0.92rem;
       padding: 12px 22px;
+      min-height: 44px;
       border-radius: 999px;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 8px;
-      box-shadow: 0 10px 28px rgba(245, 184, 46, 0.32);
+      box-shadow: 0 10px 30px rgba(244, 182, 43, 0.36);
       transition: transform 0.18s ease, filter 0.18s ease;
     }
 
-    .btn-gold:hover { transform: translateY(-2px); filter: brightness(1.06); }
+    .btn-gold::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.65), transparent);
+      animation: glazeSweep 2.8s ease-in-out infinite;
+    }
+
+    .btn-gold:hover { transform: translateY(-2px) scale(1.02); filter: brightness(1.06); }
 
     .btn-glass {
       background: rgba(255, 255, 255, 0.06);
@@ -214,9 +300,11 @@
       font-weight: 700;
       font-size: 0.9rem;
       padding: 11px 20px;
+      min-height: 44px;
       border-radius: 999px;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 8px;
       cursor: pointer;
       transition: all 0.18s ease;
@@ -225,12 +313,13 @@
     .btn-glass:hover {
       border-color: var(--gold);
       color: var(--gold-hi);
-      background: rgba(245, 184, 46, 0.1);
+      background: rgba(244, 182, 43, 0.12);
+      transform: translateY(-2px);
     }
 
     /* Hero */
     .hero {
-      padding: 52px 20px 44px;
+      padding: 40px 16px 36px;
       position: relative;
       overflow: hidden;
     }
@@ -243,35 +332,37 @@
     .hero-grid {
       display: grid;
       grid-template-columns: 1.06fr 1fr;
-      gap: 36px;
+      gap: 32px;
       align-items: center;
     }
 
     @media (max-width: 920px) {
-      .hero-grid { grid-template-columns: 1fr; }
+      .hero-grid { grid-template-columns: 1fr; gap: 24px; }
     }
 
     .hero-badge {
       display: inline-flex;
       align-items: center;
-      gap: 9px;
-      padding: 6px 15px;
+      gap: 8px;
+      padding: 6px 14px;
       border-radius: 999px;
-      background: rgba(245, 184, 46, 0.12);
+      background: rgba(244, 182, 43, 0.12);
       border: 1px solid var(--line);
       color: var(--gold-hi);
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       font-weight: 800;
-      letter-spacing: 1.5px;
+      letter-spacing: 1.2px;
       text-transform: uppercase;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
+      animation: badgeTwinkle 3.5s ease-in-out infinite;
     }
 
     .hero h1 {
-      font-size: clamp(2.8rem, 5.8vw, 4.7rem);
-      line-height: 1.01;
+      font-size: clamp(2.4rem, 7.2vw, 4.7rem);
+      line-height: 1.02;
       color: var(--cream);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
+      text-shadow: 0 12px 28px rgba(0,0,0,0.75);
     }
 
     .hero h1 .accent {
@@ -280,7 +371,7 @@
     }
 
     .hero-moto {
-      font-size: 1.35rem;
+      font-size: 1.22rem;
       color: var(--gold-hi);
       font-style: italic;
       margin-bottom: 10px;
@@ -288,85 +379,98 @@
 
     .hero-desc {
       color: var(--muted);
-      font-size: 1.04rem;
+      font-size: 1rem;
       max-width: 530px;
-      margin-bottom: 26px;
+      margin-bottom: 22px;
     }
 
     .hero-cta {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
       align-items: center;
-      margin-bottom: 28px;
+      margin-bottom: 22px;
     }
 
     .hero-stats {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
+      gap: 10px;
       max-width: 520px;
     }
 
     .stat-pill {
-      background: rgba(25, 21, 18, 0.85);
+      background: linear-gradient(165deg, rgba(31, 25, 20, 0.94), rgba(16, 13, 10, 0.98));
       border: 1px solid var(--line-soft);
       border-radius: 16px;
-      padding: 12px 14px;
+      padding: 11px 12px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
+      animation: floatSlow 4.5s ease-in-out infinite;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .stat-pill:nth-child(2) { animation-delay: 0.7s; }
+    .stat-pill:nth-child(3) { animation-delay: 1.4s; }
+
+    .stat-pill:hover {
+      transform: translateY(-3px) scale(1.02);
+      border-color: var(--line);
     }
 
     .stat-pill strong {
       display: block;
       color: var(--gold-hi);
-      font-size: 1.05rem;
+      font-size: 0.96rem;
     }
 
     .stat-pill span {
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       color: var(--muted);
     }
 
     /* Wood-Fired Oven Cinema Frame */
     .oven-stage {
       position: relative;
-      border-radius: 28px;
-      padding: 14px;
-      background: linear-gradient(145deg, rgba(245, 184, 46, 0.35), rgba(25, 21, 18, 0.96) 55%, rgba(224, 71, 36, 0.28));
+      border-radius: 24px;
+      padding: 10px;
+      background: linear-gradient(145deg, rgba(244, 182, 43, 0.46), rgba(25, 20, 17, 0.97) 52%, rgba(224, 71, 36, 0.4));
       border: 1.5px solid var(--gold);
-      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.8);
+      box-shadow: 0 26px 64px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 240, 190, 0.25);
     }
 
     .oven-tag {
       position: absolute;
-      top: 26px;
-      right: 26px;
-      background: rgba(11, 9, 8, 0.86);
+      top: 20px;
+      right: 20px;
+      background: rgba(8, 6, 5, 0.88);
       backdrop-filter: blur(8px);
       border: 1px solid var(--gold);
       color: var(--gold-hi);
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       font-weight: 800;
-      padding: 6px 13px;
+      padding: 5px 12px;
       border-radius: 999px;
+      z-index: 2;
+      animation: pricePulse 2.8s ease-in-out infinite;
     }
 
     /* Running Ticker Ribbon */
     .ticker-wrap {
       border-top: 1px solid var(--line);
       border-bottom: 1px solid var(--line);
-      background: linear-gradient(90deg, #16110d, #211811, #16110d);
-      padding: 12px 0;
+      background: linear-gradient(90deg, #16110d, #241910, #16110d);
+      padding: 11px 0;
       overflow: hidden;
       white-space: nowrap;
     }
 
     .ticker-track {
       display: inline-flex;
-      gap: 32px;
-      animation: marquee 28s linear infinite;
-      font-size: 0.86rem;
+      gap: 28px;
+      animation: marquee 20s linear infinite;
+      font-size: 0.82rem;
       font-weight: 800;
-      letter-spacing: 1.4px;
+      letter-spacing: 1.2px;
       text-transform: uppercase;
       color: var(--gold-hi);
     }
@@ -374,22 +478,22 @@
     .ticker-track span {
       display: inline-flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
     /* Menu Section */
     .sec {
-      padding: 56px 20px;
+      padding: 44px 16px;
     }
 
     .sec-title-box {
       text-align: center;
-      margin-bottom: 30px;
+      margin-bottom: 24px;
     }
 
     .sec-kicker {
-      font-size: 0.76rem;
-      letter-spacing: 2.2px;
+      font-size: 0.74rem;
+      letter-spacing: 2px;
       text-transform: uppercase;
       color: var(--gold);
       font-weight: 800;
@@ -398,16 +502,17 @@
     }
 
     .sec-title-box h2 {
-      font-size: clamp(2.1rem, 4.3vw, 3rem);
+      font-size: clamp(2rem, 5.5vw, 3rem);
       color: var(--cream);
     }
 
     .gold-rule {
-      width: 140px;
+      width: 130px;
       height: 4px;
       border-radius: 999px;
       background: linear-gradient(90deg, transparent, var(--gold), transparent);
       margin: 10px auto 0;
+      animation: ovenPulse 2.6s ease-in-out infinite;
     }
 
     /* Category Filter Pills */
@@ -416,41 +521,44 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: 8px;
-      margin-bottom: 32px;
+      margin-bottom: 26px;
     }
 
     .f-btn {
       background: var(--card);
       color: var(--muted);
       border: 1px solid var(--line-soft);
-      padding: 9px 17px;
+      padding: 9px 16px;
+      min-height: 40px;
       border-radius: 999px;
       font-size: 0.84rem;
       font-weight: 800;
       cursor: pointer;
+      white-space: nowrap;
       transition: all 0.18s ease;
     }
 
     .f-btn:hover {
       border-color: var(--gold);
       color: var(--cream);
+      transform: translateY(-2px);
     }
 
     .f-btn.active {
       background: var(--gold);
       color: #14100c;
       border-color: var(--gold);
-      box-shadow: 0 8px 20px rgba(245, 184, 46, 0.28);
+      box-shadow: 0 8px 20px rgba(244, 182, 43, 0.35);
     }
 
     /* Category Showcase Sections */
     .cat-section {
-      background: linear-gradient(180deg, rgba(25, 21, 18, 0.92), rgba(18, 15, 13, 0.96));
+      background: linear-gradient(180deg, rgba(28, 23, 19, 0.95), rgba(16, 13, 11, 0.98));
       border: 1px solid var(--line-soft);
-      border-radius: 26px;
-      padding: 26px;
-      margin-bottom: 26px;
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.48);
+      border-radius: 22px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 20px 46px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255,255,255,0.05);
     }
 
     .cat-top {
@@ -458,14 +566,14 @@
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      padding-bottom: 14px;
-      margin-bottom: 18px;
+      gap: 8px 12px;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
       border-bottom: 1px solid var(--line);
     }
 
     .cat-top h3 {
-      font-size: 1.65rem;
+      font-size: 1.5rem;
       color: var(--cream);
       display: flex;
       align-items: center;
@@ -473,59 +581,82 @@
     }
 
     .cat-num {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-style: normal;
-      background: rgba(245, 184, 46, 0.16);
+      background: rgba(244, 182, 43, 0.16);
       border: 1px solid var(--line);
       color: var(--gold-hi);
       padding: 3px 10px;
       border-radius: 999px;
       letter-spacing: 1px;
+      animation: badgeTwinkle 3.2s ease-in-out infinite;
     }
 
     .cat-tagline {
       color: var(--gold-hi);
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       font-weight: 700;
     }
 
     .cards-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
-      gap: 16px;
+      gap: 14px;
+      perspective: 900px;
     }
 
     .food-card {
-      background: linear-gradient(180deg, #241e19 0%, #161310 100%);
+      position: relative;
+      background: linear-gradient(180deg, #27201a 0%, #15120f 100%);
       border: 1px solid var(--line-soft);
       border-radius: 20px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.05);
+      transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+      transition: transform 0.2s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+    }
+
+    .food-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 35%), rgba(255, 226, 153, 0.22), transparent 65%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
     }
 
     .food-card:hover {
-      transform: translateY(-5px);
       border-color: var(--gold);
-      box-shadow: 0 18px 34px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 24px 42px rgba(0, 0, 0, 0.8), 0 0 28px rgba(244, 182, 43, 0.2);
+    }
+
+    .food-card:hover::before {
+      opacity: 1;
     }
 
     .food-art {
-      background: radial-gradient(circle at center, #382717 0%, #130f0c 100%);
-      padding: 12px;
+      background: radial-gradient(circle at 50% 42%, #442d17 0%, #1b130c 62%, #0e0a08 100%);
+      padding: 10px;
       border-bottom: 1px solid var(--line-soft);
     }
 
     .food-art svg {
       width: 100%;
-      height: 124px;
+      height: 128px;
       display: block;
+      transition: transform 0.28s ease;
+    }
+
+    .food-card:hover .food-art svg {
+      transform: scale(1.08);
     }
 
     .food-info {
-      padding: 15px 16px 17px;
+      padding: 14px 14px 16px;
       text-align: center;
       display: flex;
       flex-direction: column;
@@ -533,7 +664,7 @@
     }
 
     .food-title {
-      font-size: 1.08rem;
+      font-size: 1.06rem;
       font-weight: 800;
       color: var(--cream);
     }
@@ -544,21 +675,34 @@
     }
 
     .food-price {
+      position: relative;
+      overflow: hidden;
       display: inline-block;
       margin: 4px auto 0;
       padding: 5px 16px;
       border-radius: 999px;
-      background: rgba(245, 184, 46, 0.14);
+      background: linear-gradient(135deg, rgba(244, 182, 43, 0.26), rgba(244, 182, 43, 0.08));
       border: 1px solid var(--line);
       color: var(--gold-hi);
-      font-size: 1.24rem;
+      font-size: 1.22rem;
       font-weight: 900;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.14);
+      animation: pricePulse 2.9s ease-in-out infinite;
+    }
+
+    .food-price::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 55%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.55), transparent);
+      animation: glazeSweep 3.4s ease-in-out infinite;
     }
 
     /* Addons Grid for Mekitsi */
     .addons-strip {
-      margin-top: 16px;
-      padding: 16px;
+      margin-top: 14px;
+      padding: 14px;
       border-radius: 18px;
       background: rgba(255, 250, 240, 0.03);
       border: 1px dashed var(--line);
@@ -568,7 +712,7 @@
       font-size: 0.88rem;
       font-weight: 800;
       color: var(--gold-hi);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .addons-grid {
@@ -585,10 +729,18 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      transition: border-color 0.18s ease;
+      animation: floatSlow 4.6s ease-in-out infinite;
+      transition: border-color 0.18s ease, transform 0.18s ease;
     }
 
-    .addon-pill:hover { border-color: var(--gold); }
+    .addon-pill:nth-child(2) { animation-delay: 0.5s; }
+    .addon-pill:nth-child(3) { animation-delay: 1.0s; }
+    .addon-pill:nth-child(4) { animation-delay: 1.5s; }
+
+    .addon-pill:hover {
+      border-color: var(--gold);
+      transform: translateX(5px) scale(1.02);
+    }
     .addon-pill span { font-weight: 700; font-size: 0.94rem; }
     .addon-pill strong { color: var(--gold-hi); font-size: 1.08rem; font-weight: 900; }
 
@@ -596,21 +748,32 @@
     .koz-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 16px;
+      gap: 14px;
     }
 
     .koz-col {
-      background: linear-gradient(180deg, #241e19 0%, #161310 100%);
+      background: linear-gradient(180deg, #27201a 0%, #15120f 100%);
       border: 1px solid var(--line);
       border-radius: 20px;
-      padding: 18px;
+      padding: 16px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.05);
+      animation: floatSlow 4.2s ease-in-out infinite;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+
+    .koz-col:nth-child(2) { animation-delay: 0.8s; }
+    .koz-col:nth-child(3) { animation-delay: 1.6s; }
+
+    .koz-col:hover {
+      transform: translateY(-6px) scale(1.015);
+      border-color: var(--gold-hi);
     }
 
     .koz-title {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 900;
       color: var(--gold-hi);
       padding-bottom: 10px;
@@ -627,19 +790,25 @@
       background: rgba(255, 250, 240, 0.04);
       margin-top: 8px;
       font-size: 0.95rem;
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+
+    .koz-item:hover {
+      transform: translateX(4px);
+      background: rgba(244, 182, 43, 0.1);
     }
 
     .koz-item strong { color: var(--gold-hi); font-size: 1.06rem; }
 
     /* Story & Craft Section */
     .story-banner {
-      background: linear-gradient(135deg, #211a15 0%, #13100e 100%);
+      background: linear-gradient(135deg, #241c16 0%, #120f0d 100%);
       border: 1px solid var(--line);
-      border-radius: 28px;
+      border-radius: 24px;
       overflow: hidden;
       display: grid;
       grid-template-columns: 1.12fr 1fr;
-      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.58);
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.62);
     }
 
     @media (max-width: 900px) {
@@ -647,15 +816,15 @@
     }
 
     .story-copy {
-      padding: 36px 34px;
+      padding: 26px 22px;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 14px;
+      gap: 12px;
     }
 
     .story-copy h2 {
-      font-size: clamp(2rem, 4vw, 2.75rem);
+      font-size: clamp(1.9rem, 5vw, 2.75rem);
       color: var(--cream);
     }
 
@@ -666,53 +835,71 @@
 
     .story-copy p {
       color: var(--muted);
-      font-size: 0.98rem;
-      line-height: 1.66;
+      font-size: 0.96rem;
+      line-height: 1.65;
     }
 
     .story-copy strong { color: var(--cream); }
 
     .story-art {
-      background: radial-gradient(circle at center, #3b2615 0%, #120e0b 100%);
+      background: radial-gradient(circle at center, #422a16 0%, #110d0a 100%);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 24px;
-      border-left: 1px solid var(--line);
+      padding: 18px;
+      border-top: 1px solid var(--line);
+    }
+
+    @media (min-width: 901px) {
+      .story-art {
+        border-top: 0;
+        border-left: 1px solid var(--line);
+        padding: 24px;
+      }
     }
 
     .pillars {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-      margin-top: 22px;
+      gap: 14px;
+      margin-top: 18px;
     }
 
     .pillar {
-      background: var(--card);
+      background: linear-gradient(180deg, #201a16, #15110e);
       border: 1px solid var(--line-soft);
       border-radius: 20px;
-      padding: 22px;
+      padding: 20px;
+      animation: floatSlow 5.2s ease-in-out infinite;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .pillar:nth-child(2) { animation-delay: 1s; }
+    .pillar:nth-child(3) { animation-delay: 2s; }
+
+    .pillar:hover {
+      transform: translateY(-4px);
+      border-color: var(--line);
     }
 
     .pillar h3 {
       color: var(--gold-hi);
-      font-size: 1.08rem;
+      font-size: 1.06rem;
       margin-bottom: 7px;
     }
 
     .pillar p {
       color: var(--muted);
-      font-size: 0.91rem;
+      font-size: 0.9rem;
     }
 
     /* Location & Map */
     .loc-box {
-      margin-top: 28px;
+      margin-top: 22px;
       background: var(--bg-2);
       border: 1px solid var(--line);
-      border-radius: 24px;
-      padding: 24px;
+      border-radius: 22px;
+      padding: 18px;
     }
 
     .loc-top {
@@ -720,38 +907,38 @@
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 14px;
-      margin-bottom: 16px;
+      gap: 12px;
+      margin-bottom: 14px;
     }
 
     .map-frame {
       width: 100%;
-      height: 300px;
+      height: 290px;
       border: 1px solid var(--line-soft);
-      border-radius: 18px;
+      border-radius: 16px;
       background: var(--card);
     }
 
     /* Footer */
     footer {
-      background: #080706;
+      background: #070605;
       border-top: 2px solid var(--gold);
-      padding: 38px 20px 30px;
+      padding: 32px 16px 28px;
     }
 
     .foot-grid {
       max-width: 1260px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 24px;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 20px;
       align-items: center;
     }
 
     .foot-col h4 {
-      font-size: 1.35rem;
+      font-size: 1.3rem;
       color: var(--cream);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .foot-line {
@@ -781,34 +968,37 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      animation: floatSlow 3.8s ease-in-out infinite;
       transition: transform 0.18s ease;
     }
 
-    .soc-circle:hover { transform: scale(1.1); }
+    .soc-circle:nth-child(2) { animation-delay: 0.8s; }
+    .soc-circle:hover { transform: scale(1.15) rotate(8deg); }
 
     /* Floating Quick Call Button */
     .float-call {
       position: fixed;
-      bottom: 20px;
-      right: 20px;
+      bottom: 16px;
+      right: 16px;
       z-index: 120;
       background: linear-gradient(135deg, var(--green-hi), var(--green));
       color: #ffffff;
       font-weight: 900;
       font-size: 0.92rem;
       padding: 13px 20px;
+      min-height: 46px;
       border-radius: 999px;
       display: inline-flex;
       align-items: center;
       gap: 9px;
-      animation: pulseRing 2.4s infinite;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+      animation: pulseRing 2.0s infinite;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.58);
     }
 
     .toast {
       position: fixed;
-      bottom: 78px;
-      right: 20px;
+      bottom: 74px;
+      right: 16px;
       background: var(--gold);
       color: #14100c;
       font-weight: 900;
@@ -817,9 +1007,163 @@
       display: none;
       z-index: 150;
     }
+
+    /* Mobile-First Polish for Phones */
+    @media (max-width: 640px) {
+      .topbar-inner {
+        justify-content: space-between;
+      }
+
+      .nav {
+        order: 3;
+        width: 100%;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 2px;
+      }
+
+      .nav::-webkit-scrollbar,
+      .filters::-webkit-scrollbar {
+        display: none;
+      }
+
+      .nav a {
+        flex: 0 0 auto;
+        font-size: 0.8rem;
+        padding: 7px 12px;
+      }
+
+      .btn-call {
+        font-size: 0.8rem;
+        padding: 9px 13px;
+      }
+
+      .hero-cta .btn-gold,
+      .hero-cta .btn-glass {
+        flex: 1 1 auto;
+      }
+
+      .hero-stats {
+        max-width: none;
+        gap: 8px;
+      }
+
+      .stat-pill {
+        padding: 10px 8px;
+        text-align: center;
+      }
+
+      .filters {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 4px;
+        margin-bottom: 20px;
+      }
+
+      .f-btn {
+        flex: 0 0 auto;
+      }
+
+      .cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .food-art {
+        padding: 6px;
+      }
+
+      .food-art svg {
+        height: 98px;
+      }
+
+      .food-info {
+        padding: 11px 10px 13px;
+        gap: 4px;
+      }
+
+      .food-title {
+        font-size: 0.95rem;
+      }
+
+      .food-sub {
+        font-size: 0.75rem;
+      }
+
+      .food-price {
+        font-size: 1.05rem;
+        padding: 4px 12px;
+      }
+
+      .addons-grid,
+      .koz-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .map-frame {
+        height: 235px;
+      }
+
+      .foot-col[style*="text-align: right"],
+      .foot-col[style*="text-align: center"] {
+        text-align: left !important;
+      }
+    }
   </style>
 </head>
 <body>
+
+  <!-- Shared Realistic Gradients & Surface Definitions -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <radialGradient id="crustReal" cx="42%" cy="32%" r="68%">
+        <stop offset="0%" stop-color="#ffd269" />
+        <stop offset="68%" stop-color="#c97516" />
+        <stop offset="100%" stop-color="#693306" />
+      </radialGradient>
+      <radialGradient id="cheeseReal" cx="45%" cy="40%" r="62%">
+        <stop offset="0%" stop-color="#fff1b8" />
+        <stop offset="72%" stop-color="#f5c542" />
+        <stop offset="100%" stop-color="#d49615" />
+      </radialGradient>
+      <radialGradient id="salamiReal" cx="38%" cy="32%" r="65%">
+        <stop offset="0%" stop-color="#e84b38" />
+        <stop offset="75%" stop-color="#a81d12" />
+        <stop offset="100%" stop-color="#660d07" />
+      </radialGradient>
+      <radialGradient id="mekitsaReal" cx="40%" cy="30%" r="70%">
+        <stop offset="0%" stop-color="#fff0b3" />
+        <stop offset="52%" stop-color="#f4b223" />
+        <stop offset="88%" stop-color="#b55d0c" />
+        <stop offset="100%" stop-color="#6e3204" />
+      </radialGradient>
+      <radialGradient id="prodGlow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#ffe699" stop-opacity="0.34" />
+        <stop offset="65%" stop-color="#e04724" stop-opacity="0.14" />
+        <stop offset="100%" stop-color="#0e0a08" stop-opacity="0" />
+      </radialGradient>
+      <linearGradient id="pastryReal" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#ffd678" />
+        <stop offset="55%" stop-color="#df881b" />
+        <stop offset="100%" stop-color="#874308" />
+      </linearGradient>
+      <linearGradient id="bunReal" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#ffdc85" />
+        <stop offset="60%" stop-color="#db8618" />
+        <stop offset="100%" stop-color="#7d3d07" />
+      </linearGradient>
+      <linearGradient id="sausageReal" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#eb5d44" />
+        <stop offset="70%" stop-color="#b52916" />
+        <stop offset="100%" stop-color="#6e1106" />
+      </linearGradient>
+    </defs>
+  </svg>
 
   <!-- Header -->
   <header class="topbar" id="top">
@@ -839,7 +1183,7 @@
         <a href="#location">Местоположение</a>
       </nav>
 
-      <a href="tel:0892961335" class="btn-call">📞 0892961335 • Обади се</a>
+      <a href="tel:0892961335" class="btn-call">📞 0892961335</a>
     </div>
   </header>
 
@@ -859,7 +1203,7 @@
           </p>
           <div class="hero-cta">
             <a href="#menu" class="btn-gold">Разгледай менюто →</a>
-            <a href="tel:0892961335" class="btn-glass">📞 0892961335</a>
+            <a href="tel:0892961335" class="btn-glass">📞 Обади се</a>
             <a href="#location" class="btn-glass">📍 Намери ни</a>
           </div>
 
@@ -879,89 +1223,101 @@
           </div>
         </div>
 
-        <!-- Original Wood-Fired Oven & Signature Trio Illustration -->
+        <!-- Wood-Fired Oven & Signature Trio Illustration -->
         <div class="oven-stage">
           <div class="oven-tag">🔥 Forno Artigianale</div>
-          <svg viewBox="0 0 600 400" width="100%" style="display: block; border-radius: 18px;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Пещ на дърва Da Fratelli с гореща пица, златисти мекици и хрупкав джоб">
+          <svg viewBox="0 0 600 400" width="100%" style="display: block; border-radius: 16px;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Пещ на дърва Da Fratelli с гореща пица, златисти мекици и жива пара">
             <defs>
               <radialGradient id="ovenFire" cx="50%" cy="62%" r="55%">
-                <stop offset="0%" stop-color="#ffe08a" stop-opacity="0.95" />
-                <stop offset="48%" stop-color="#e04724" stop-opacity="0.58" />
+                <stop offset="0%" stop-color="#fff0b3" stop-opacity="0.98" />
+                <stop offset="45%" stop-color="#e04724" stop-opacity="0.65" />
                 <stop offset="100%" stop-color="#120d0a" stop-opacity="0" />
               </radialGradient>
               <linearGradient id="brickArch" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#3b2619" />
+                <stop offset="0%" stop-color="#472d1d" />
                 <stop offset="100%" stop-color="#170f0a" />
               </linearGradient>
               <linearGradient id="oakTable" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#543018" />
-                <stop offset="100%" stop-color="#1a0e07" />
+                <stop offset="0%" stop-color="#61371a" />
+                <stop offset="100%" stop-color="#180c05" />
               </linearGradient>
-              <radialGradient id="crustHero" cx="45%" cy="35%" r="65%">
-                <stop offset="0%" stop-color="#f5b82e" />
-                <stop offset="75%" stop-color="#b86b14" />
-                <stop offset="100%" stop-color="#693607" />
-              </radialGradient>
-              <radialGradient id="mekitsaHero" cx="40%" cy="35%" r="65%">
-                <stop offset="0%" stop-color="#ffe699" />
-                <stop offset="100%" stop-color="#b56410" />
-              </radialGradient>
             </defs>
 
-            <rect width="600" height="400" fill="#110c09" />
+            <rect width="600" height="400" fill="#0f0a07" />
 
-            <!-- Oven Brick Dome -->
-            <path d="M90 272 C90 95, 510 95, 510 272 Z" fill="url(#brickArch)" stroke="#694228" stroke-width="4" />
+            <!-- Brick Courses Texture -->
+            <path d="M84 272 C84 88, 516 88, 516 272 Z" fill="url(#brickArch)" stroke="#7c4e2f" stroke-width="4" />
+            <path d="M106 272 C106 115, 494 115, 494 272" fill="none" stroke="#26160d" stroke-width="2" opacity="0.7" />
+            <path d="M132 272 C132 136, 468 136, 468 272" fill="none" stroke="#26160d" stroke-width="2" opacity="0.7" />
+
             <!-- Oven Inner Mouth -->
-            <path d="M165 272 C165 152, 435 152, 435 272 Z" fill="#090604" />
-            <ellipse cx="300" cy="235" rx="135" ry="75" fill="url(#ovenFire)" />
+            <path d="M165 272 C165 152, 435 152, 435 272 Z" fill="#080503" />
+            <ellipse cx="300" cy="235" rx="135" ry="75" fill="url(#ovenFire)" class="anim-glow" />
+
+            <!-- Firewood Logs -->
+            <rect x="275" y="254" width="52" height="11" rx="5" fill="#4f2912" transform="rotate(-7 300 260)" />
+            <rect x="278" y="258" width="48" height="10" rx="5" fill="#3a1c0b" transform="rotate(8 300 263)" />
 
             <!-- Animated Flames inside Oven -->
             <g class="anim-flame">
               <path d="M235 268 Q225 222 248 195 Q255 224 268 205 Q275 236 262 268 Z" fill="#ff7b1c" />
-              <path d="M244 268 Q240 235 253 216 Q262 240 255 268 Z" fill="#ffe08a" />
+              <path d="M244 268 Q240 235 253 216 Q262 240 255 268 Z" fill="#ffe699" />
             </g>
             <g class="anim-flame-2">
               <path d="M335 268 Q326 226 346 198 Q356 225 368 210 Q374 238 360 268 Z" fill="#ff6a14" />
-              <path d="M344 268 Q340 238 352 220 Q360 242 354 268 Z" fill="#ffe08a" />
+              <path d="M344 268 Q340 238 352 220 Q360 242 354 268 Z" fill="#ffe699" />
             </g>
 
             <!-- Rising Sparks -->
-            <circle cx="255" cy="210" r="2.6" fill="#ffe08a" class="spark-1" />
-            <circle cx="305" cy="200" r="2.2" fill="#ff9d3b" class="spark-2" />
-            <circle cx="348" cy="212" r="2.8" fill="#ffe08a" class="spark-3" />
+            <circle cx="255" cy="210" r="2.8" fill="#ffe699" class="spark-1" />
+            <circle cx="305" cy="200" r="2.4" fill="#ff9d3b" class="spark-2" />
+            <circle cx="348" cy="212" r="3" fill="#ffe699" class="spark-3" />
 
-            <!-- Wooden Counter -->
+            <!-- Floating Golden Crumbs -->
+            <circle cx="155" cy="220" r="3" fill="#ffe28e" class="crumb-1" />
+            <circle cx="385" cy="215" r="2.6" fill="#f4b62b" class="crumb-2" />
+            <circle cx="515" cy="228" r="2.8" fill="#ffe28e" class="crumb-3" />
+
+            <!-- Wooden Counter with Wood Grain -->
             <rect x="0" y="272" width="600" height="128" fill="url(#oakTable)" />
-            <line x1="0" y1="272" x2="600" y2="272" stroke="#96582c" stroke-width="3" />
+            <line x1="0" y1="272" x2="600" y2="272" stroke="#ad6634" stroke-width="3" />
+            <path d="M0 302 Q180 296 360 303 T600 300" stroke="#3d210e" stroke-width="2" fill="none" opacity="0.65" />
+            <path d="M0 338 Q220 344 420 336 T600 341" stroke="#361c0b" stroke-width="2" fill="none" opacity="0.6" />
+            <path d="M0 370 Q150 365 310 372 T600 368" stroke="#2d1708" stroke-width="2" fill="none" opacity="0.55" />
 
-            <!-- Signature Pizza on Paddle -->
+            <!-- Signature Pizza on Counter -->
             <g class="anim-float">
-              <ellipse cx="255" cy="296" rx="158" ry="56" fill="#070402" opacity="0.76" />
-              <ellipse cx="255" cy="280" rx="152" ry="55" fill="url(#crustHero)" />
-              <ellipse cx="255" cy="278" rx="131" ry="45" fill="#cf2e21" />
-              <ellipse cx="255" cy="278" rx="123" ry="40" fill="#fae08c" />
-              <ellipse cx="198" cy="270" rx="19" ry="8.5" fill="#9c1910" />
-              <ellipse cx="262" cy="259" rx="20" ry="8.5" fill="#9c1910" />
-              <ellipse cx="320" cy="274" rx="19" ry="8.5" fill="#9c1910" />
-              <ellipse cx="232" cy="294" rx="19" ry="8.5" fill="#9c1910" />
-              <ellipse cx="294" cy="295" rx="18" ry="8" fill="#9c1910" />
+              <ellipse cx="255" cy="297" rx="160" ry="57" fill="#060301" opacity="0.78" />
+              <ellipse cx="255" cy="280" rx="152" ry="55" fill="url(#crustReal)" />
+              <ellipse cx="142" cy="266" rx="11" ry="4.5" fill="#4a1f05" opacity="0.75" />
+              <ellipse cx="368" cy="264" rx="12" ry="4.5" fill="#4a1f05" opacity="0.75" />
+              <ellipse cx="255" cy="228" rx="14" ry="4" fill="#4a1f05" opacity="0.7" />
+              <ellipse cx="255" cy="278" rx="131" ry="45" fill="#c7281c" />
+              <ellipse cx="255" cy="278" rx="123" ry="40" fill="url(#cheeseReal)" />
+              <ellipse cx="198" cy="270" rx="19" ry="8.5" fill="url(#salamiReal)" />
+              <ellipse cx="194" cy="268" rx="8" ry="2.8" fill="#ff9688" opacity="0.45" />
+              <ellipse cx="262" cy="259" rx="20" ry="8.5" fill="url(#salamiReal)" />
+              <ellipse cx="258" cy="257" rx="8" ry="2.8" fill="#ff9688" opacity="0.45" />
+              <ellipse cx="320" cy="274" rx="19" ry="8.5" fill="url(#salamiReal)" />
+              <ellipse cx="232" cy="294" rx="19" ry="8.5" fill="url(#salamiReal)" />
+              <ellipse cx="294" cy="295" rx="18" ry="8" fill="url(#salamiReal)" />
               <path d="M228 274 Q241 264 253 274 Q241 282 228 274 Z" fill="#247a3d" />
               <path d="M276 280 Q289 270 301 280 Q289 288 276 280 Z" fill="#247a3d" />
             </g>
 
             <!-- Golden Bulgarian Mekitsa with Feta Cheese -->
             <g class="anim-float">
-              <ellipse cx="472" cy="298" rx="86" ry="32" fill="#070402" opacity="0.74" />
-              <ellipse cx="468" cy="278" rx="74" ry="33" fill="url(#mekitsaHero)" />
-              <ellipse cx="468" cy="275" rx="50" ry="19" fill="#fff2c2" opacity="0.68" />
-              <rect x="448" y="264" width="22" height="13" rx="3" fill="#fffdf7" />
+              <ellipse cx="472" cy="299" rx="86" ry="32" fill="#060301" opacity="0.76" />
+              <ellipse cx="468" cy="278" rx="74" ry="33" fill="url(#mekitsaReal)" />
+              <ellipse cx="468" cy="274" rx="48" ry="18" fill="#fff4c7" opacity="0.75" />
+              <polygon points="444,274 452,261 472,262 475,275" fill="#fffdf7" />
+              <polygon points="452,261 472,262 467,270 448,269" fill="#ffffff" />
             </g>
 
-            <!-- Steam -->
-            <path d="M210 212 Q202 184 214 158" stroke="#fcf6eb" stroke-width="3" fill="none" stroke-linecap="round" class="steam-1" />
-            <path d="M272 204 Q282 176 270 150" stroke="#ffe08a" stroke-width="3" fill="none" stroke-linecap="round" class="steam-2" />
-            <path d="M468 228 Q460 202 472 178" stroke="#fcf6eb" stroke-width="2.6" fill="none" stroke-linecap="round" class="steam-3" />
+            <!-- Rising Steam -->
+            <path d="M210 212 Q200 182 214 154" stroke="#fcf6eb" stroke-width="3.2" fill="none" stroke-linecap="round" class="steam-1" />
+            <path d="M272 204 Q284 174 270 146" stroke="#ffe699" stroke-width="3.2" fill="none" stroke-linecap="round" class="steam-2" />
+            <path d="M468 228 Q458 200 472 174" stroke="#fcf6eb" stroke-width="2.8" fill="none" stroke-linecap="round" class="steam-3" />
           </svg>
         </div>
       </div>
@@ -993,13 +1349,13 @@
   <!-- Menu Section -->
   <section class="sec" id="menu">
     <div class="wrap">
-      <div class="sec-title-box">
+      <div class="sec-title-box reveal">
         <span class="sec-kicker">Прясно изпечено всеки ден в Козлодуй</span>
         <h2 class="display">Нашето Меню</h2>
         <div class="gold-rule"></div>
       </div>
 
-      <div class="filters" id="filterBar">
+      <div class="filters reveal" id="filterBar">
         <button type="button" class="f-btn active" data-filter="all">Всички (7)</button>
         <button type="button" class="f-btn" data-filter="cat-pizza">Пици</button>
         <button type="button" class="f-btn" data-filter="cat-snacks">Закуски</button>
@@ -1011,7 +1367,7 @@
       </div>
 
       <!-- 01. Пици -->
-      <div class="cat-section" data-cat="cat-pizza" id="cat-pizza">
+      <div class="cat-section reveal" data-cat="cat-pizza" id="cat-pizza">
         <div class="cat-top">
           <h3 class="display">Пици <span class="cat-num">01</span></h3>
           <span class="cat-tagline">Голям избор, неустоим вкус!</span>
@@ -1019,13 +1375,22 @@
         <div class="cards-grid">
           <div class="food-card">
             <div class="food-art">
-              <svg viewBox="0 0 240 120" xmlns="http://www.w3.org/2000/svg">
-                <ellipse cx="120" cy="66" rx="68" ry="38" fill="#d9871c" />
-                <ellipse cx="120" cy="65" rx="56" ry="31" fill="#fae08c" />
-                <ellipse cx="98" cy="58" rx="9" ry="5.5" fill="#cf2e21" />
-                <ellipse cx="132" cy="54" rx="9" ry="5.5" fill="#cf2e21" />
-                <ellipse cx="142" cy="72" rx="9" ry="5.5" fill="#cf2e21" />
-                <ellipse cx="108" cy="75" rx="7" ry="4" fill="#247a3d" />
+              <svg viewBox="0 0 240 124" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="120" cy="64" rx="85" ry="46" fill="url(#prodGlow)" class="prod-halo" />
+                <ellipse cx="120" cy="76" rx="70" ry="34" fill="#070402" class="prod-shadow" />
+                <g class="prod-motion">
+                  <ellipse cx="120" cy="65" rx="68" ry="37" fill="url(#crustReal)" />
+                  <ellipse cx="120" cy="64" rx="56" ry="30" fill="#c7281c" />
+                  <ellipse cx="120" cy="64" rx="51" ry="27" fill="url(#cheeseReal)" />
+                  <ellipse cx="98" cy="57" rx="9.5" ry="5.5" fill="url(#salamiReal)" />
+                  <ellipse cx="132" cy="54" rx="9.5" ry="5.5" fill="url(#salamiReal)" />
+                  <ellipse cx="142" cy="71" rx="9.5" ry="5.5" fill="url(#salamiReal)" />
+                  <path d="M104 74 Q112 67 120 74 Q112 80 104 74 Z" fill="#247a3d" />
+                </g>
+                <circle cx="64" cy="44" r="2.2" fill="#ffe699" class="crumb-1" />
+                <circle cx="176" cy="48" r="2.2" fill="#f4b62b" class="crumb-2" />
+                <path d="M102 32 Q97 20 104 10" stroke="#ffe699" stroke-width="2.2" fill="none" stroke-linecap="round" class="mini-steam-a" />
+                <path d="M138 30 Q143 18 136 8" stroke="#fcf6eb" stroke-width="2.2" fill="none" stroke-linecap="round" class="mini-steam-b" />
               </svg>
             </div>
             <div class="food-info">
@@ -1036,15 +1401,24 @@
 
           <div class="food-card">
             <div class="food-art">
-              <svg viewBox="0 0 240 120" xmlns="http://www.w3.org/2000/svg">
-                <ellipse cx="120" cy="64" rx="86" ry="45" fill="#d9871c" />
-                <ellipse cx="120" cy="63" rx="73" ry="37" fill="#fae08c" />
-                <ellipse cx="86" cy="55" rx="11" ry="6.5" fill="#cf2e21" />
-                <ellipse cx="122" cy="48" rx="11" ry="6.5" fill="#cf2e21" />
-                <ellipse cx="155" cy="58" rx="11" ry="6.5" fill="#cf2e21" />
-                <ellipse cx="102" cy="76" rx="11" ry="6.5" fill="#cf2e21" />
-                <ellipse cx="140" cy="76" rx="11" ry="6.5" fill="#cf2e21" />
-                <ellipse cx="120" cy="64" rx="8" ry="4.5" fill="#247a3d" />
+              <svg viewBox="0 0 240 124" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="120" cy="64" rx="92" ry="48" fill="url(#prodGlow)" class="prod-halo" />
+                <ellipse cx="120" cy="76" rx="88" ry="40" fill="#070402" class="prod-shadow" />
+                <g class="prod-motion-alt">
+                  <ellipse cx="120" cy="63" rx="86" ry="44" fill="url(#crustReal)" />
+                  <ellipse cx="120" cy="62" rx="73" ry="36" fill="#c7281c" />
+                  <ellipse cx="120" cy="62" rx="67" ry="33" fill="url(#cheeseReal)" />
+                  <ellipse cx="86" cy="54" rx="11" ry="6.2" fill="url(#salamiReal)" />
+                  <ellipse cx="122" cy="48" rx="11" ry="6.2" fill="url(#salamiReal)" />
+                  <ellipse cx="155" cy="57" rx="11" ry="6.2" fill="url(#salamiReal)" />
+                  <ellipse cx="102" cy="74" rx="11" ry="6.2" fill="url(#salamiReal)" />
+                  <ellipse cx="140" cy="74" rx="11" ry="6.2" fill="url(#salamiReal)" />
+                  <path d="M114 63 Q122 56 130 63 Q122 69 114 63 Z" fill="#247a3d" />
+                </g>
+                <circle cx="56" cy="40" r="2.2" fill="#ffe699" class="crumb-2" />
+                <circle cx="184" cy="42" r="2.2" fill="#f4b62b" class="crumb-3" />
+                <path d="M108 26 Q103 15 110 6" stroke="#ffe699" stroke-width="2.2" fill="none" stroke-linecap="round" class="mini-steam-b" />
+                <path d="M134 26 Q139 15 132 6" stroke="#fcf6eb" stroke-width="2.2" fill="none" stroke-linecap="round" class="mini-steam-a" />
               </svg>
             </div>
             <div class="food-info">
@@ -1055,11 +1429,19 @@
 
           <div class="food-card">
             <div class="food-art">
-              <svg viewBox="0 0 240 120" xmlns="http://www.w3.org/2000/svg">
-                <path d="M72 95 L120 22 L168 95 Z" fill="#fae08c" stroke="#d9871c" stroke-width="5" stroke-linejoin="round" />
-                <ellipse cx="120" cy="56" rx="9" ry="6" fill="#cf2e21" />
-                <ellipse cx="105" cy="78" rx="9" ry="6" fill="#cf2e21" />
-                <ellipse cx="136" cy="78" rx="9" ry="6" fill="#cf2e21" />
+              <svg viewBox="0 0 240 124" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="120" cy="64" rx="85" ry="46" fill="url(#prodGlow)" class="prod-halo" />
+                <polygon points="72,102 120,20 168,102" fill="#070402" class="prod-shadow" transform="translate(0,5)" />
+                <g class="prod-motion">
+                  <path d="M72 98 L120 18 L168 98 Z" fill="url(#cheeseReal)" stroke="url(#crustReal)" stroke-width="7" stroke-linejoin="round" />
+                  <ellipse cx="120" cy="54" rx="9.5" ry="5.8" fill="url(#salamiReal)" />
+                  <ellipse cx="104" cy="77" rx="9.5" ry="5.8" fill="url(#salamiReal)" />
+                  <ellipse cx="136" cy="77" rx="9.5" ry="5.8" fill="url(#salamiReal)" />
+                  <path d="M116 66 Q123 60 130 66 Q123 71 116 66 Z" fill="#247a3d" />
+                </g>
+                <circle cx="72" cy="46" r="2.2" fill="#ffe699" class="crumb-1" />
+                <circle cx="168" cy="46" r="2.2" fill="#f4b62b" class="crumb-3" />
+                <path d="M120 22 Q115 12 122 4" stroke="#ffe699" stroke-width="2.2" fill="none" stroke-linecap="round" class="mini-steam-a" />
               </svg>
             </div>
             <div class="food-info">
@@ -1071,7 +1453,7 @@
       </div>
 
       <!-- 02. Закуски -->
-      <div class="cat-section" data-cat="cat-snacks" id="cat-snacks">
+      <div class="cat-section reveal" data-cat="cat-snacks" id="cat-snacks">
         <div class="cat-top">
           <h3 class="display">Закуски <span class="cat-num">02</span></h3>
           <span class="cat-tagline">Топли закуски направени с любов</span>
@@ -1079,10 +1461,18 @@
         <div class="cards-grid">
           <div class="food-card">
             <div class="food-art">
-              <svg viewBox="0 0 240 120" xmlns="http://www.w3.org/2000/svg">
-                <rect x="58" y="46" width="124" height="32" rx="16" fill="#e59b2d" />
-                <rect x="46" y="54" width="148" height="16" rx="8" fill="#c94028" />
-                <path d="M76 46 L86 78 M104 46 L114 78 M132 46 L142 78 M158 46 L166 78" stroke="#96560d" stroke-width="3" />
+              <svg viewBox="0 0 240 124" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="120" cy="64" rx="85" ry="44" fill="url(#prodGlow)" class="prod-halo" />
+                <ellipse cx="120" cy="82" rx="74" ry="15" fill="#070402" class="prod-shadow" />
+                <g class="prod-motion">
+                  <rect x="46" y="54" width="148" height="16" rx="8" fill="url(#sausageReal)" />
+                  <rect x="58" y="45" width="124" height="32" rx="16" fill="url(#bunReal)" />
+                  <path d="M78 46 L88 77 M106 46 L116 77 M134 46 L144 77 M160 46 L168 77" stroke="#783b07" stroke-width="3" stroke-linecap="round" />
+                </g>
+                <circle cx="64" cy="42" r="2.2" fill="#ffe699" class="crumb-1" />
+                <circle cx="176" cy="42" r="2.2" fill="#f4b62b" class="crumb-2" />
+                <path d="M110 36 Q105 24 112 14" stroke="#ffe699" stroke-width="2.2" fill="none" stroke-linecap="round" class="mini-steam-a" />
+                <path d="M134 36 Q139 24 132 14" stroke="#fcf6eb" stroke-width="2.2" fill="none" stroke-linecap="round" class="mini-steam-b" />
               </svg>
             </div>
             <div class="food-info">
@@ -1093,10 +1483,17 @@
 
           <div class="food-card">
             <div class="food-art">
-              <svg viewBox="0 0 240 120" xmlns="http://www.w3.org/2000/svg">
-                <rect x="64" y="40" width="112" height="44" rx="18" fill="#eda639" />
-                <ellipse cx="120" cy="62" rx="34" ry="12" fill="#a82419" />
-                <path d="M84 44 Q120 56 156 44" stroke="#96560d" stroke-width="3" fill="none" />
+              <svg viewBox="0 0 240 124" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="120" cy="64" rx="85" ry="44" fill="url(#prodGlow)" class="prod-halo" />
+                <ellipse cx="120" cy="86" rx="60" ry="15" fill="#070402" class="prod-shadow" />
+                <g class="prod-motion-alt">
+                  <rect x="64" y="38" width="112" height="44" rx="18" fill="url(#pastryReal)" />
+                  <ellipse cx="120" cy="60" rx="34" ry="12" fill="url(#salamiReal)" />
+                  <path d="M84 42 Q120 55 156 42" stroke="#783b07" stroke-width="3" fill="none" stroke-linecap="round" />
+                </g>
+                <circle cx="68" cy="44" r="2.2" fill="#ffe699" class="crumb-2" />
+                <circle cx="172" cy="44" r="2.2" fill="#f4b62b" class="crumb-3" />
+                <path d="M120 32 Q115 20 122 10" stroke="#ffe699" stroke-width="2.2" fill="none" stroke-linecap="round" class="mini-steam-b" />
               </svg>
             </div>
             <div class="food-info">
@@ -1107,9 +1504,17 @@
 
           <div class="food-card">
             <div class="food-art">
-              <svg viewBox="0 0 240 120" xmlns="http://www.w3.org/2000/svg">
-                <path d="M64 82 Q120 26 176 82 Z" fill="#e89e2e" />
-                <path d="M86 78 Q120 44 154 78 Z" fill="#7d3b14" />
+              <svg viewBox="0 0 240 124" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="120" cy="64" rx="85" ry="44" fill="url(#prodGlow)" class="prod-halo" />
+                <ellipse cx="120" cy="86" rx="58" ry="14" fill="#070402" class="prod-shadow" />
+                <g class="prod-motion">
+                  <path d="M64 82 Q120 22 176 82 Z" fill="url(#pastryReal)" />
+                  <path d="M86 78 Q120 42 154 78 Z" fill="#6e2f0a" />
+                  <path d="M98 76 Q120 54 142 76 Z" fill="#fff0c4" opacity="0.55" />
+                </g>
+                <circle cx="68" cy="44" r="2.2" fill="#ffe699" class="crumb-1" />
+                <circle cx="172" cy="44" r="2.2" fill="#f4b62b" class="crumb-3" />
+                <path d="M120 26 Q115 15 122 6" stroke="#ffe699" stroke-width="2.2" fill="none" stroke-linecap="round" class="mini-steam-a" />
               </svg>
             </div>
             <div class="food-info">
@@ -1120,9 +1525,17 @@
 
           <div class="food-card">
             <div class="food-art">
-              <svg viewBox="0 0 240 120" xmlns="http://www.w3.org/2000/svg">
-                <rect x="64" y="40" width="112" height="44" rx="16" fill="#f2b144" />
-                <rect x="86" y="50" width="68" height="22" rx="6" fill="#fffdf5" />
+              <svg viewBox="0 0 240 124" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="120" cy="64" rx="85" ry="44" fill="url(#prodGlow)" class="prod-halo" />
+                <ellipse cx="120" cy="86" rx="60" ry="15" fill="#070402" class="prod-shadow" />
+                <g class="prod-motion-alt">
+                  <rect x="64" y="38" width="112" height="44" rx="16" fill="url(#pastryReal)" />
+                  <polygon points="86,70 94,48 152,50 154,71" fill="#fffdf6" />
+                  <polygon points="94,48 152,50 146,60 91,59" fill="#ffffff" />
+                </g>
+                <circle cx="68" cy="44" r="2.2" fill="#ffe699" class="crumb-2" />
+                <circle cx="172" cy="44" r="2.2" fill="#f4b62b" class="crumb-3" />
+                <path d="M120 32 Q115 20 122 10" stroke="#fcf6eb" stroke-width="2.2" fill="none" stroke-linecap="round" class="mini-steam-b" />
               </svg>
             </div>
             <div class="food-info">
@@ -1134,7 +1547,7 @@
       </div>
 
       <!-- 03. Мекици -->
-      <div class="cat-section" data-cat="cat-mekitsi" id="cat-mekitsi">
+      <div class="cat-section reveal" data-cat="cat-mekitsi" id="cat-mekitsi">
         <div class="cat-top">
           <h3 class="display">Мекици <span class="cat-num">03</span></h3>
           <span class="cat-tagline">Български златисти мекици с пухкаво тесто!</span>
@@ -1142,11 +1555,19 @@
         <div class="cards-grid">
           <div class="food-card">
             <div class="food-art">
-              <svg viewBox="0 0 240 120" xmlns="http://www.w3.org/2000/svg">
-                <ellipse cx="102" cy="68" rx="44" ry="26" fill="#f5b82e" />
-                <ellipse cx="102" cy="66" rx="30" ry="15" fill="#ffe699" />
-                <ellipse cx="146" cy="62" rx="42" ry="24" fill="#e59a1c" />
-                <ellipse cx="146" cy="61" rx="28" ry="14" fill="#ffe699" />
+              <svg viewBox="0 0 240 124" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="122" cy="64" rx="90" ry="46" fill="url(#prodGlow)" class="prod-halo" />
+                <ellipse cx="122" cy="86" rx="84" ry="20" fill="#070402" class="prod-shadow" />
+                <g class="prod-motion">
+                  <ellipse cx="102" cy="68" rx="45" ry="26" fill="url(#mekitsaReal)" />
+                  <ellipse cx="102" cy="65" rx="28" ry="13" fill="#fff4c4" opacity="0.72" />
+                  <ellipse cx="146" cy="61" rx="43" ry="24" fill="url(#mekitsaReal)" />
+                  <ellipse cx="146" cy="58" rx="26" ry="12" fill="#fff4c4" opacity="0.72" />
+                </g>
+                <circle cx="62" cy="44" r="2.2" fill="#ffe699" class="crumb-1" />
+                <circle cx="182" cy="44" r="2.2" fill="#f4b62b" class="crumb-2" />
+                <path d="M102 36 Q97 24 104 14" stroke="#ffe699" stroke-width="2.2" fill="none" stroke-linecap="round" class="mini-steam-a" />
+                <path d="M146 32 Q151 20 144 10" stroke="#fcf6eb" stroke-width="2.2" fill="none" stroke-linecap="round" class="mini-steam-b" />
               </svg>
             </div>
             <div class="food-info">
@@ -1169,7 +1590,7 @@
       </div>
 
       <!-- 04. Козунаци -->
-      <div class="cat-section" data-cat="cat-kozunak" id="cat-kozunak">
+      <div class="cat-section reveal" data-cat="cat-kozunak" id="cat-kozunak">
         <div class="cat-top">
           <h3 class="display">Козунаци <span class="cat-num">04</span></h3>
           <span class="cat-tagline">Плетени • Шоколад &amp; Мармалад</span>
@@ -1199,7 +1620,7 @@
       </div>
 
       <!-- 05. Макарони -->
-      <div class="cat-section" data-cat="cat-macaroni" id="cat-macaroni">
+      <div class="cat-section reveal" data-cat="cat-macaroni" id="cat-macaroni">
         <div class="cat-top">
           <h3 class="display">Макарони <span class="cat-num">05</span></h3>
           <span class="cat-tagline">450 г • На фурна</span>
@@ -1207,12 +1628,20 @@
         <div class="cards-grid">
           <div class="food-card">
             <div class="food-art">
-              <svg viewBox="0 0 240 120" xmlns="http://www.w3.org/2000/svg">
-                <rect x="64" y="48" width="112" height="36" rx="10" fill="#8c3219" />
-                <rect x="70" y="42" width="100" height="18" rx="8" fill="#ffe184" />
-                <ellipse cx="95" cy="50" rx="9" ry="5" fill="#e59a1c" />
-                <ellipse cx="120" cy="49" rx="9" ry="5" fill="#e59a1c" />
-                <ellipse cx="145" cy="51" rx="9" ry="5" fill="#e59a1c" />
+              <svg viewBox="0 0 240 124" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="120" cy="64" rx="85" ry="44" fill="url(#prodGlow)" class="prod-halo" />
+                <ellipse cx="120" cy="88" rx="64" ry="15" fill="#070402" class="prod-shadow" />
+                <g class="prod-motion">
+                  <rect x="64" y="48" width="112" height="36" rx="10" fill="#852b13" />
+                  <rect x="70" y="40" width="100" height="20" rx="8" fill="url(#cheeseReal)" />
+                  <ellipse cx="95" cy="49" rx="10" ry="5" fill="#d97d14" />
+                  <ellipse cx="120" cy="48" rx="10" ry="5" fill="#d97d14" />
+                  <ellipse cx="145" cy="50" rx="10" ry="5" fill="#d97d14" />
+                </g>
+                <circle cx="68" cy="44" r="2.2" fill="#ffe699" class="crumb-1" />
+                <circle cx="172" cy="44" r="2.2" fill="#f4b62b" class="crumb-2" />
+                <path d="M105 32 Q100 20 107 10" stroke="#ffe699" stroke-width="2.2" fill="none" stroke-linecap="round" class="mini-steam-a" />
+                <path d="M135 32 Q140 20 133 10" stroke="#fcf6eb" stroke-width="2.2" fill="none" stroke-linecap="round" class="mini-steam-b" />
               </svg>
             </div>
             <div class="food-info">
@@ -1225,7 +1654,7 @@
       </div>
 
       <!-- 06. Джобове -->
-      <div class="cat-section" data-cat="cat-pockets" id="cat-pockets">
+      <div class="cat-section reveal" data-cat="cat-pockets" id="cat-pockets">
         <div class="cat-top">
           <h3 class="display">Джобове <span class="cat-num">06</span></h3>
           <span class="cat-tagline">Джобове — хрупкави отвън, сочни отвътре!</span>
@@ -1233,12 +1662,19 @@
         <div class="cards-grid">
           <div class="food-card">
             <div class="food-art">
-              <svg viewBox="0 0 240 120" xmlns="http://www.w3.org/2000/svg">
-                <path d="M68 88 Q120 26 172 88 Z" fill="#f2b144" />
-                <path d="M80 84 Q120 38 160 84 Z" fill="#fff0c4" />
-                <ellipse cx="108" cy="74" rx="8" ry="5" fill="#cf2e21" />
-                <ellipse cx="126" cy="68" rx="8" ry="5" fill="#247a3d" />
-                <ellipse cx="138" cy="76" rx="8" ry="5" fill="#f5b82e" />
+              <svg viewBox="0 0 240 124" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="120" cy="64" rx="85" ry="44" fill="url(#prodGlow)" class="prod-halo" />
+                <ellipse cx="120" cy="90" rx="56" ry="14" fill="#070402" class="prod-shadow" />
+                <g class="prod-motion">
+                  <path d="M68 88 Q120 24 172 88 Z" fill="url(#pastryReal)" />
+                  <path d="M80 84 Q120 36 160 84 Z" fill="#fff0c4" />
+                  <ellipse cx="108" cy="74" rx="8.5" ry="5" fill="url(#salamiReal)" />
+                  <ellipse cx="126" cy="68" rx="8.5" ry="5" fill="#247a3d" />
+                  <ellipse cx="138" cy="76" rx="8.5" ry="5" fill="#f4b62b" />
+                </g>
+                <circle cx="68" cy="44" r="2.2" fill="#ffe699" class="crumb-1" />
+                <circle cx="172" cy="44" r="2.2" fill="#f4b62b" class="crumb-3" />
+                <path d="M120 26 Q115 15 122 6" stroke="#ffe699" stroke-width="2.2" fill="none" stroke-linecap="round" class="mini-steam-a" />
               </svg>
             </div>
             <div class="food-info">
@@ -1249,10 +1685,17 @@
 
           <div class="food-card">
             <div class="food-art">
-              <svg viewBox="0 0 240 120" xmlns="http://www.w3.org/2000/svg">
-                <path d="M68 88 Q120 26 172 88 Z" fill="#f2b144" />
-                <ellipse cx="120" cy="72" rx="22" ry="11" fill="#e87a84" />
-                <ellipse cx="120" cy="78" rx="18" ry="7" fill="#247a3d" />
+              <svg viewBox="0 0 240 124" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="120" cy="64" rx="85" ry="44" fill="url(#prodGlow)" class="prod-halo" />
+                <ellipse cx="120" cy="90" rx="56" ry="14" fill="#070402" class="prod-shadow" />
+                <g class="prod-motion-alt">
+                  <path d="M68 88 Q120 24 172 88 Z" fill="url(#pastryReal)" />
+                  <ellipse cx="120" cy="72" rx="23" ry="11" fill="#eb7d88" />
+                  <ellipse cx="120" cy="78" rx="18" ry="7" fill="#247a3d" />
+                </g>
+                <circle cx="68" cy="44" r="2.2" fill="#ffe699" class="crumb-2" />
+                <circle cx="172" cy="44" r="2.2" fill="#f4b62b" class="crumb-3" />
+                <path d="M120 26 Q115 15 122 6" stroke="#fcf6eb" stroke-width="2.2" fill="none" stroke-linecap="round" class="mini-steam-b" />
               </svg>
             </div>
             <div class="food-info">
@@ -1263,10 +1706,17 @@
 
           <div class="food-card">
             <div class="food-art">
-              <svg viewBox="0 0 240 120" xmlns="http://www.w3.org/2000/svg">
-                <path d="M68 88 Q120 26 172 88 Z" fill="#f2b144" />
-                <ellipse cx="112" cy="72" rx="14" ry="8" fill="#8f1d14" />
-                <ellipse cx="132" cy="74" rx="14" ry="8" fill="#8f1d14" />
+              <svg viewBox="0 0 240 124" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="120" cy="64" rx="85" ry="44" fill="url(#prodGlow)" class="prod-halo" />
+                <ellipse cx="120" cy="90" rx="56" ry="14" fill="#070402" class="prod-shadow" />
+                <g class="prod-motion">
+                  <path d="M68 88 Q120 24 172 88 Z" fill="url(#pastryReal)" />
+                  <ellipse cx="112" cy="72" rx="14.5" ry="8" fill="url(#salamiReal)" />
+                  <ellipse cx="132" cy="74" rx="14.5" ry="8" fill="url(#salamiReal)" />
+                </g>
+                <circle cx="68" cy="44" r="2.2" fill="#ffe699" class="crumb-1" />
+                <circle cx="172" cy="44" r="2.2" fill="#f4b62b" class="crumb-2" />
+                <path d="M120 26 Q115 15 122 6" stroke="#ffe699" stroke-width="2.2" fill="none" stroke-linecap="round" class="mini-steam-a" />
               </svg>
             </div>
             <div class="food-info">
@@ -1277,10 +1727,17 @@
 
           <div class="food-card">
             <div class="food-art">
-              <svg viewBox="0 0 240 120" xmlns="http://www.w3.org/2000/svg">
-                <path d="M68 88 Q120 26 172 88 Z" fill="#f2b144" />
-                <ellipse cx="112" cy="72" rx="14" ry="8" fill="#d9381e" />
-                <ellipse cx="132" cy="74" rx="14" ry="8" fill="#d9381e" />
+              <svg viewBox="0 0 240 124" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="120" cy="64" rx="85" ry="44" fill="url(#prodGlow)" class="prod-halo" />
+                <ellipse cx="120" cy="90" rx="56" ry="14" fill="#070402" class="prod-shadow" />
+                <g class="prod-motion-alt">
+                  <path d="M68 88 Q120 24 172 88 Z" fill="url(#pastryReal)" />
+                  <ellipse cx="112" cy="72" rx="14.5" ry="8" fill="#de381d" />
+                  <ellipse cx="132" cy="74" rx="14.5" ry="8" fill="#de381d" />
+                </g>
+                <circle cx="68" cy="44" r="2.2" fill="#ffe699" class="crumb-2" />
+                <circle cx="172" cy="44" r="2.2" fill="#f4b62b" class="crumb-3" />
+                <path d="M120 26 Q115 15 122 6" stroke="#fcf6eb" stroke-width="2.2" fill="none" stroke-linecap="round" class="mini-steam-b" />
               </svg>
             </div>
             <div class="food-info">
@@ -1292,7 +1749,7 @@
       </div>
 
       <!-- 07. Хотдог и Други -->
-      <div class="cat-section" data-cat="cat-hotdog" id="cat-hotdog">
+      <div class="cat-section reveal" data-cat="cat-hotdog" id="cat-hotdog">
         <div class="cat-top">
           <h3 class="display">Хотдог и Други <span class="cat-num">07</span></h3>
           <span class="cat-tagline">Класика, която винаги печели!</span>
@@ -1300,10 +1757,17 @@
         <div class="cards-grid">
           <div class="food-card">
             <div class="food-art">
-              <svg viewBox="0 0 240 120" xmlns="http://www.w3.org/2000/svg">
-                <rect x="58" y="44" width="124" height="34" rx="17" fill="#f2b144" />
-                <rect x="50" y="53" width="140" height="16" rx="8" fill="#cf2e21" />
-                <path d="M66 61 Q86 52 106 61 T146 61 T176 61" stroke="#ffe08a" stroke-width="3" fill="none" stroke-linecap="round" />
+              <svg viewBox="0 0 240 124" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="120" cy="64" rx="85" ry="44" fill="url(#prodGlow)" class="prod-halo" />
+                <ellipse cx="120" cy="84" rx="74" ry="15" fill="#070402" class="prod-shadow" />
+                <g class="prod-motion">
+                  <rect x="50" y="52" width="140" height="16" rx="8" fill="url(#sausageReal)" />
+                  <rect x="58" y="43" width="124" height="34" rx="17" fill="url(#bunReal)" />
+                  <path d="M66 60 Q86 51 106 60 T146 60 T176 60" stroke="#ffe699" stroke-width="3.2" fill="none" stroke-linecap="round" />
+                </g>
+                <circle cx="64" cy="42" r="2.2" fill="#ffe699" class="crumb-1" />
+                <circle cx="176" cy="42" r="2.2" fill="#f4b62b" class="crumb-2" />
+                <path d="M120 34 Q115 22 122 12" stroke="#ffe699" stroke-width="2.2" fill="none" stroke-linecap="round" class="mini-steam-a" />
               </svg>
             </div>
             <div class="food-info">
@@ -1314,12 +1778,19 @@
 
           <div class="food-card">
             <div class="food-art">
-              <svg viewBox="0 0 240 120" xmlns="http://www.w3.org/2000/svg">
-                <rect x="86" y="34" width="11" height="44" rx="4" fill="#ffe08a" />
-                <rect x="103" y="28" width="11" height="50" rx="4" fill="#f5b82e" />
-                <rect x="120" y="32" width="11" height="46" rx="4" fill="#ffe08a" />
-                <rect x="137" y="36" width="11" height="42" rx="4" fill="#f5b82e" />
-                <path d="M84 58 L156 58 L146 92 L94 92 Z" fill="#171412" stroke="#f5b82e" stroke-width="2" />
+              <svg viewBox="0 0 240 124" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="120" cy="64" rx="85" ry="44" fill="url(#prodGlow)" class="prod-halo" />
+                <ellipse cx="120" cy="96" rx="44" ry="12" fill="#070402" class="prod-shadow" />
+                <g class="prod-motion-alt">
+                  <rect x="86" y="32" width="11" height="46" rx="4" fill="#ffe699" />
+                  <rect x="103" y="26" width="11" height="52" rx="4" fill="#f4b62b" />
+                  <rect x="120" y="30" width="11" height="48" rx="4" fill="#ffe699" />
+                  <rect x="137" y="34" width="11" height="44" rx="4" fill="#f4b62b" />
+                  <path d="M84 58 L156 58 L146 92 L94 92 Z" fill="#171412" stroke="#f4b62b" stroke-width="2" />
+                </g>
+                <circle cx="72" cy="44" r="2.2" fill="#ffe699" class="crumb-2" />
+                <circle cx="168" cy="44" r="2.2" fill="#f4b62b" class="crumb-3" />
+                <path d="M112 22 Q107 12 114 4" stroke="#ffe699" stroke-width="2.2" fill="none" stroke-linecap="round" class="mini-steam-b" />
               </svg>
             </div>
             <div class="food-info">
@@ -1335,7 +1806,7 @@
   <!-- About Us / Story -->
   <section class="sec" id="story">
     <div class="wrap">
-      <div class="story-banner">
+      <div class="story-banner reveal">
         <div class="story-copy">
           <h2 class="display"><span>За нас</span></h2>
           <p>
@@ -1351,22 +1822,24 @@
 
         <div class="story-art">
           <svg viewBox="0 0 420 270" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Плетен козунак и пресни съставки Da Fratelli">
-            <ellipse cx="210" cy="218" rx="152" ry="26" fill="#070402" opacity="0.72" />
+            <ellipse cx="210" cy="218" rx="152" ry="26" fill="#060301" opacity="0.75" />
             <g class="anim-float">
-              <path d="M72 202 Q115 112 210 112 Q305 112 348 202 Z" fill="#e59a1c" />
-              <path d="M108 160 Q160 135 210 160 T312 160" stroke="#ffe699" stroke-width="8" fill="none" stroke-linecap="round" />
-              <path d="M126 182 Q170 160 212 182 T294 182" stroke="#61290a" stroke-width="6" fill="none" stroke-linecap="round" />
-              <circle cx="94" cy="200" r="14" fill="#cf2e21" />
-              <circle cx="324" cy="200" r="14" fill="#cf2e21" />
+              <path d="M72 202 Q115 112 210 112 Q305 112 348 202 Z" fill="url(#pastryReal)" />
+              <path d="M108 160 Q160 135 210 160 T312 160" stroke="#fff0bd" stroke-width="8" fill="none" stroke-linecap="round" />
+              <path d="M126 182 Q170 160 212 182 T294 182" stroke="#592407" stroke-width="6" fill="none" stroke-linecap="round" />
+              <circle cx="94" cy="200" r="14" fill="url(#salamiReal)" />
+              <circle cx="324" cy="200" r="14" fill="url(#salamiReal)" />
               <ellipse cx="210" cy="204" rx="22" ry="9" fill="#247a3d" />
             </g>
-            <path d="M175 94 Q167 68 178 44" stroke="#fcf6eb" stroke-width="3" fill="none" stroke-linecap="round" class="steam-1" />
-            <path d="M245 94 Q253 68 242 44" stroke="#ffe08a" stroke-width="3" fill="none" stroke-linecap="round" class="steam-2" />
+            <circle cx="135" cy="115" r="2.8" fill="#ffe699" class="crumb-1" />
+            <circle cx="285" cy="110" r="2.8" fill="#f4b62b" class="crumb-2" />
+            <path d="M175 94 Q165 66 178 40" stroke="#fcf6eb" stroke-width="3.2" fill="none" stroke-linecap="round" class="steam-1" />
+            <path d="M245 94 Q255 66 242 40" stroke="#ffe699" stroke-width="3.2" fill="none" stroke-linecap="round" class="steam-2" />
           </svg>
         </div>
       </div>
 
-      <div class="pillars">
+      <div class="pillars reveal">
         <div class="pillar">
           <h3>Любов към тестото</h3>
           <p>Всяка мекица, козунак, пица или джоб носят грижата на ръцете, които знаят кога тестото е живо, пухкаво и готово да зарадва — без бързане и без компромиси.</p>
@@ -1381,11 +1854,11 @@
         </div>
       </div>
 
-      <div class="loc-box" id="location">
+      <div class="loc-box reveal" id="location">
         <div class="loc-top">
           <div>
             <span class="sec-kicker" style="margin-bottom: 2px;">Местоположение</span>
-            <h3 class="display" style="font-size: 1.55rem;">ул. Освободител 71, Козлодуй</h3>
+            <h3 class="display" style="font-size: 1.5rem;">ул. Освободител 71, Козлодуй</h3>
           </div>
           <div style="display: flex; flex-wrap: wrap; gap: 10px;">
             <a
@@ -1458,10 +1931,39 @@
         btn.classList.add('active');
         const filter = btn.dataset.filter;
         document.querySelectorAll('.cat-section').forEach(sec => {
-          sec.style.display = (filter === 'all' || sec.dataset.cat === filter) ? '' : 'none';
+          const show = (filter === 'all' || sec.dataset.cat === filter);
+          sec.style.display = show ? '' : 'none';
+          if (show) sec.classList.add('in');
         });
       });
     });
+
+    document.querySelectorAll('.food-card').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const r = card.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width;
+        const py = (e.clientY - r.top) / r.height;
+        card.style.setProperty('--mx', `${px * 100}%`);
+        card.style.setProperty('--my', `${py * 100}%`);
+        card.style.setProperty('--ry', `${(px - 0.5) * 10}deg`);
+        card.style.setProperty('--rx', `${(0.5 - py) * 9}deg`);
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.setProperty('--ry', '0deg');
+        card.style.setProperty('--rx', '0deg');
+      });
+    });
+
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
   </script>
 </body>
 </html>
